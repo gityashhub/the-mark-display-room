@@ -3,7 +3,7 @@ import pomegranate from "@/assets/pomegranate.jpg";
 import onion from "@/assets/onion.jpg";
 import chilli from "@/assets/chilli.jpg";
 
-export const PRODUCT_OPTIONS = ["Banana", "Pomegranate", "Onion", "Chilli", "Multiple Products"] as const;
+export const PRODUCT_OPTIONS = ["Raw Banana", "Pomegranate", "Onion", "Chilli", "Multiple Products"] as const;
 export type ProductOption = (typeof PRODUCT_OPTIONS)[number];
 
 export type Product = {
@@ -17,13 +17,13 @@ export type Product = {
 
 export const products: Product[] = [
   {
-    name: "Banana",
-    plural: "Bananas",
+    name: "Raw Banana",
+    plural: "Raw Bananas",
     image: banana,
-    alt: "Fresh yellow banana bunches with green stems",
-    short: "Fresh bananas for wholesale and international trading requirements.",
+    alt: "Fresh unripe raw green banana bunch harvested prior to ripening",
+    short: "Fresh unripe raw green bananas for wholesale and international trading requirements.",
     overview:
-      "Bananas are one of the world's most widely traded fresh fruits. We work directly with buyers to understand their requirements and quantity expectations before discussing supply.",
+      "Unripe raw green bananas are harvested firm before ripening for culinary, food-processing, and commercial produce markets. We work directly with buyers to align maturity stage, sizing, and quantity expectations prior to dispatch.",
   },
   {
     name: "Pomegranate",

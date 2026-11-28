@@ -219,7 +219,7 @@ function About() {
               </p>
               <ul className="mt-6 space-y-3">
                 {[
-                  "Direct alignment on sizing, colour, and ripeness expectations",
+                  "Direct alignment on sizing, colour, maturity stage, and grading expectations",
                   "Packaging adapted to retail shelf or wholesale bulk distribution",
                   "Responsive updates from quote review through shipment planning",
                 ].map((item) => (

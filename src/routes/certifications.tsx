@@ -20,6 +20,7 @@ import { FinalCta } from "@/components/site/shared";
 import certApeda from "@/assets/cert-apeda.jpg";
 import certFssai from "@/assets/cert-fssai.png";
 import certIec from "@/assets/cert-iec.png";
+import certDpiit from "@/assets/cert-dpiit.png";
 
 export const Route = createFileRoute("/certifications")({
   head: () => ({
@@ -28,12 +29,12 @@ export const Route = createFileRoute("/certifications")({
       {
         name: "description",
         content:
-          "View NOVASPARK AGRI EXIM LLP's verified Government of India export credentials: APEDA RCMC, FSSAI Central License, and DGFT Importer-Exporter Code (IEC).",
+          "View NOVASPARK AGRI EXIM LLP's verified Government of India export credentials: APEDA RCMC, FSSAI Central License, DGFT IEC, and DPIIT Startup India Recognition.",
       },
       { property: "og:title", content: "Certifications & Accreditations | NOVASPARK" },
       {
         property: "og:description",
-        content: "Verified APEDA, FSSAI Central License, and DGFT IEC credentials for international agricultural produce buyers.",
+        content: "Verified APEDA, FSSAI Central License, DGFT IEC, and DPIIT Startup India credentials for international agricultural produce buyers.",
       },
     ],
   }),
@@ -117,6 +118,27 @@ const certificates: CertificateItem[] = [
     alt: "DGFT Importer-Exporter Code Certificate ABAFN3333N for NOVASPARK AGRI EXIM LLP",
     aspect: "aspect-[3/4]",
   },
+  {
+    id: "dpiit",
+    shortTitle: "DPIIT Startup India",
+    title: "Certificate of Recognition — Startup India (DPIIT)",
+    authority:
+      "Department for Promotion of Industry and Internal Trade — Ministry of Commerce & Industry, Govt. of India",
+    registrationLabel: "Certificate Number",
+    registrationNumber: "DIPP280591",
+    issuedOn: "02-09-2026",
+    validity: "Valid upto 19-07-2036",
+    summary:
+      "NOVASPARK AGRI EXIM LLP is officially recognized as a startup under the Startup India initiative by DPIIT, operating in the Agriculture Industry sector.",
+    highlights: [
+      "Recognized Startup under Startup India initiative",
+      "Agriculture Industry & Others sector classification",
+      "10-year recognition validity through July 2036",
+    ],
+    image: certDpiit,
+    alt: "DPIIT Startup India Certificate of Recognition for NOVASPARK AGRI EXIM LLP",
+    aspect: "aspect-[4/3]",
+  },
 ];
 
 const complianceAssurances = [
@@ -175,12 +197,12 @@ function Certifications() {
         eyebrow="Regulatory Compliance & Accreditations"
         badge="Government of India Verified"
         title="Certified for Global Agricultural Export"
-        description="NOVASPARK AGRI EXIM LLP maintains active statutory registrations with APEDA, FSSAI, and DGFT—giving international importers and wholesale partners verifiable trust."
+        description="NOVASPARK AGRI EXIM LLP maintains active statutory registrations with APEDA, FSSAI, DGFT, and DPIIT Startup India—giving international importers and wholesale partners verifiable trust."
       />
 
       {/* Executive Credential Summary Strip */}
       <section className="border-b border-border/70 bg-background">
-        <div className="container-page grid gap-4 py-8 sm:grid-cols-3">
+        <div className="container-page grid gap-4 py-8 sm:grid-cols-2 lg:grid-cols-4">
           {certificates.map((cert, idx) => (
             <Reveal key={cert.id} delay={idx * 70}>
               <a

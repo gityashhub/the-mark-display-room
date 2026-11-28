@@ -87,7 +87,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "NOVASPARK — Fresh Produce. Global Connections." },
-      { name: "description", content: "NOVASPARK trades fresh bananas, pomegranates, onions and chillies with international buyers." },
+      { name: "description", content: "NOVASPARK trades fresh raw green bananas, pomegranates, onions and chillies with international buyers." },
       { name: "author", content: "NOVASPARK" },
       { property: "og:title", content: "NOVASPARK — Fresh Produce Trading" },
       { property: "og:description", content: "Fresh produce trading for importers, wholesalers and distributors worldwide." },

@@ -3,9 +3,10 @@ import { ArrowRight } from "lucide-react";
 import type { Product } from "@/lib/products";
 
 export function ProductCard({ p }: { p: Product }) {
+  const hashId = p.name.toLowerCase().replace(/\s+/g, "-");
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-soft transition-all duration-400 hover:-translate-y-1.5 hover:border-gold/50 hover:shadow-lift">
-      <Link to="/products" hash={p.name.toLowerCase()} className="relative aspect-[4/3] overflow-hidden bg-muted">
+      <Link to="/products" hash={hashId} className="relative aspect-[4/3] overflow-hidden bg-muted">
         <img
           src={p.image}
           alt={p.alt}
@@ -35,7 +36,7 @@ export function ProductCard({ p }: { p: Product }) {
           </Link>
           <Link
             to="/products"
-            hash={p.name.toLowerCase()}
+            hash={hashId}
             className="text-xs font-semibold text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
           >
             View

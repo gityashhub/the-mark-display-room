@@ -9,7 +9,7 @@ const validInquiry = {
   phone: "+44 20 1234 5678",
   country: "United Kingdom",
   buyer_type: "Importer",
-  product: "Banana",
+  product: "Raw Banana",
   quantity: "20",
   quantity_unit: "MT",
   packaging: "Cartons",
@@ -20,7 +20,7 @@ const validInquiry = {
 
 describe("trade enquiry requirements", () => {
   it("offers the four products named in the brief", () => {
-    expect(products.map((product) => product.name)).toEqual(["Banana", "Pomegranate", "Onion", "Chilli"]);
+    expect(products.map((product) => product.name)).toEqual(["Raw Banana", "Pomegranate", "Onion", "Chilli"]);
   });
 
   it("requires contact, buyer, and product details and rejects invalid email addresses", () => {
@@ -36,7 +36,7 @@ describe("trade enquiry requirements", () => {
       full_name: "Amina Buyer",
       email: "amina@example.com",
       phone: "+44 20 1234 5678",
-      message: "Interested in fresh bananas.",
+      message: "Interested in fresh raw green bananas.",
     };
     expect(contactEnquirySchema.safeParse(simple).success).toBe(true);
     expect(contactEnquirySchema.safeParse({ ...simple, message: "" }).success).toBe(false);

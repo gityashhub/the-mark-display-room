@@ -12,6 +12,7 @@ const nav = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About Us" },
   { to: "/products", label: "Products" },
+  { to: "/gallery", label: "Products Gallery" },
   { to: "/certifications", label: "Certifications" },
   { to: "/contact", label: "Contact Us" },
 ] as const;
@@ -108,7 +109,7 @@ export function SiteHeader() {
                   <Link
                     to={n.to}
                     className={cn(
-                      "group relative inline-flex items-center gap-1 rounded-lg px-3.5 py-2 text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70",
+                      "group relative inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 xl:px-3.5 xl:text-sm",
                       isActive
                         ? "bg-gold-soft/75 text-primary"
                         : "text-foreground/75 hover:bg-surface hover:text-primary",
@@ -120,7 +121,7 @@ export function SiteHeader() {
                     />
                     <span
                       className={cn(
-                        "absolute bottom-1 left-3.5 right-3.5 h-0.5 rounded-full bg-gold transition-transform duration-300",
+                        "absolute bottom-1 left-2.5 right-2.5 h-0.5 rounded-full bg-gold transition-transform duration-300 xl:left-3.5 xl:right-3.5",
                         isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
                       )}
                     />
@@ -151,7 +152,7 @@ export function SiteHeader() {
                           <Link
                             key={p.name}
                             to="/products"
-                            hash={p.name.toLowerCase()}
+                            hash={p.name.toLowerCase().replace(/\s+/g, "-")}
                             className="group/item flex items-center gap-3 rounded-xl border border-transparent bg-surface/65 p-2.5 transition-all hover:border-gold/40 hover:bg-gold-soft/45"
                           >
                             <img
@@ -190,7 +191,7 @@ export function SiteHeader() {
                 to={n.to}
                 activeOptions={{ exact: n.to === "/" }}
                 className={cn(
-                  "group relative rounded-lg px-3.5 py-2 text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70",
+                  "group relative whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 xl:px-3.5 xl:text-sm",
                   isActive
                     ? "bg-gold-soft/75 text-primary"
                     : "text-foreground/75 hover:bg-surface hover:text-primary",
@@ -199,7 +200,7 @@ export function SiteHeader() {
                 {n.label}
                 <span
                   className={cn(
-                    "absolute bottom-1 left-3.5 right-3.5 h-0.5 rounded-full bg-gold transition-transform duration-300",
+                    "absolute bottom-1 left-2.5 right-2.5 h-0.5 rounded-full bg-gold transition-transform duration-300 xl:left-3.5 xl:right-3.5",
                     isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
                   )}
                 />
@@ -264,7 +265,7 @@ export function SiteHeader() {
                 <Link
                   key={p.name}
                   to="/products"
-                  hash={p.name.toLowerCase()}
+                  hash={p.name.toLowerCase().replace(/\s+/g, "-")}
                   onClick={() => setOpen(false)}
                   className="flex items-center gap-2 rounded-xl border border-border/70 bg-surface/60 p-2 text-xs font-semibold text-primary"
                 >

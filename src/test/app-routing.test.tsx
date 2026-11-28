@@ -11,7 +11,9 @@ describe("App routing", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
     const matches = router.matchRoutes("/");
+    const galleryMatches = router.matchRoutes("/gallery");
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
+    expect(galleryMatches.at(-1)?.routeId).toBe("/gallery");
   });
 });

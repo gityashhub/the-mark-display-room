@@ -32,7 +32,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "NOVASPARK connects fresh bananas, pomegranates, onions and chillies with importers, wholesalers and distributors worldwide.",
+          "NOVASPARK connects fresh raw green bananas, pomegranates, onions and chillies with importers, wholesalers and distributors worldwide.",
       },
       { property: "og:title", content: "NOVASPARK — Connecting Freshness With Markets Around The World" },
       { property: "og:description", content: "Your partner in fresh produce trading for international buyers." },
@@ -79,7 +79,7 @@ const faqs = [
   },
   {
     q: "How are produce grades, sizing, and quality expectations verified?",
-    a: "Before any order moves forward, we align clearly on variety, grade, size/count calibration, ripeness or curing state, and handling conditions so expectations remain transparent.",
+    a: "Before any order moves forward, we align clearly on variety, grade, size/count calibration, harvest maturity or curing state, and handling conditions so expectations remain transparent.",
   },
   {
     q: "Which shipping modes do you coordinate?",
@@ -108,7 +108,7 @@ function Home() {
 
             <p className="mt-4 max-w-xl text-base font-medium leading-relaxed text-foreground/85 lg:text-[1.06rem]">
               We export wholesale{" "}
-              <span className="font-semibold text-primary">Banana, Pomegranate, Onion, and Chilli</span> from India to
+              <span className="font-semibold text-primary">Raw Banana, Pomegranate, Onion, and Chilli</span> from India to
               commercial importers and distributors worldwide—backed by transparent sourcing and verified statutory trade
               compliance.
             </p>
@@ -165,14 +165,14 @@ function Home() {
               <div className="overflow-hidden rounded-xl bg-muted">
                 <img
                   src={hero}
-                  alt="Fresh bananas, pomegranates, onions and chillies for export"
+                  alt="Fresh raw green bananas, pomegranates, onions and chillies for export"
                   className="aspect-[16/10] max-h-[360px] w-full object-cover transition-transform duration-700 hover:scale-[1.02] xl:max-h-[395px]"
                 />
               </div>
               <div className="mt-2 grid grid-cols-1 gap-2.5 divide-y divide-primary-foreground/15 rounded-xl bg-primary px-4 py-3 text-primary-foreground sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-y-0">
                 <div className="pb-2 sm:pb-0 sm:pr-3">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-gold">Core Produce</p>
-                  <p className="mt-0.5 text-xs font-bold leading-snug">Banana · Pomegranate · Onion · Chilli</p>
+                  <p className="mt-0.5 text-xs font-bold leading-snug">Raw Banana · Pomegranate · Onion · Chilli</p>
                 </div>
                 <div className="pt-2 sm:px-3 sm:pt-0">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-gold">Origin Hub</p>
@@ -207,6 +207,12 @@ function Home() {
             <Globe2 className="size-4 text-sky-300" />
             <span>
               DGFT IEC: <span className="notranslate font-bold" translate="no">ABAFN3333N</span>
+            </span>
+          </Link>
+          <Link to="/certifications" hash="dpiit" className="inline-flex items-center gap-2 transition-colors hover:text-gold">
+            <BadgeCheck className="size-4 text-amber-300" />
+            <span>
+              DPIIT Startup India: <span className="notranslate font-bold" translate="no">DIPP280591</span>
             </span>
           </Link>
         </div>
@@ -282,7 +288,7 @@ function Home() {
             </div>
           </Reveal>
 
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 badge: "APEDA RCMC",
@@ -301,6 +307,12 @@ function Home() {
                 code: "ABAFN3333N",
                 desc: "Issued by the Directorate General of Foreign Trade, Ministry of Commerce & Industry.",
                 href: "/certifications#iec",
+              },
+              {
+                badge: "DPIIT Startup India",
+                code: "DIPP280591",
+                desc: "Recognized startup under Startup India initiative by DPIIT, Ministry of Commerce & Industry.",
+                href: "/certifications#dpiit",
               },
             ].map((cred, idx) => (
               <Reveal key={cred.badge} delay={idx * 80}>
@@ -328,7 +340,7 @@ function Home() {
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { to: 4, padZero: true, suffix: "", label: "Core Export Lines", sub: "Banana, Pomegranate, Onion & Chilli", accent: "text-gold-deep" },
+              { to: 4, padZero: true, suffix: "", label: "Core Export Lines", sub: "Raw Banana, Pomegranate, Onion & Chilli", accent: "text-gold-deep" },
               { to: 100, padZero: false, suffix: "%", label: "Spec-Driven Matching", sub: "Grade, sizing & packing tailored to buyers", accent: "text-leaf" },
               { to: 24, padZero: false, suffix: "h", label: "Prompt Trade Desk", sub: "Clear commercial response & discussion", accent: "text-ocean" },
               { to: 365, padZero: false, suffix: "", label: "Days Sourcing Focus", sub: "Coordinated across seasonal harvest cycles", accent: "text-primary" },

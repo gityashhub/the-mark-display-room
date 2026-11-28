@@ -9,13 +9,13 @@ import { products } from "@/lib/products";
 export const Route = createFileRoute("/products")({
   head: () => ({
     meta: [
-      { title: "Our Products — Banana, Pomegranate, Onion, Chilli | NOVASPARK" },
+      { title: "Our Products — Raw Banana, Pomegranate, Onion, Chilli | NOVASPARK" },
       {
         name: "description",
         content: "Explore NOVASPARK's range of fresh fruits and vegetables for wholesale and international trade.",
       },
       { property: "og:title", content: "Our Products | NOVASPARK" },
-      { property: "og:description", content: "Fresh bananas, pomegranates, onions and chillies for international buyers." },
+      { property: "og:description", content: "Fresh raw green bananas, pomegranates, onions and chillies for international buyers." },
     ],
   }),
   component: Products,
@@ -42,7 +42,7 @@ function Products() {
             {products.map((p, idx) => (
               <a
                 key={p.name}
-                href={`#${p.name.toLowerCase()}`}
+                href={`#${p.name.toLowerCase().replace(/\s+/g, "-")}`}
                 className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-bold text-primary transition-all hover:border-gold hover:bg-gold-soft/80 sm:px-3.5"
               >
                 <span className="text-[10px] text-gold-deep">0{idx + 1}</span>
@@ -63,7 +63,7 @@ function Products() {
         {products.map((p, i) => (
           <Reveal key={p.name}>
             <article
-              id={p.name.toLowerCase()}
+              id={p.name.toLowerCase().replace(/\s+/g, "-")}
               className="scroll-mt-32 grid items-center gap-6 rounded-2xl border border-border/80 bg-card p-5 shadow-soft transition-all duration-300 hover:border-gold/50 hover:shadow-lift sm:gap-8 sm:rounded-3xl sm:p-8 md:p-10 lg:grid-cols-12 lg:gap-12"
             >
               {/* Product Photo */}

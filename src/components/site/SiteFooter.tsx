@@ -55,6 +55,7 @@ export function SiteFooter() {
               { to: "/" as const, label: "Home" },
               { to: "/about" as const, label: "About Us" },
               { to: "/products" as const, label: "Our Products" },
+              { to: "/gallery" as const, label: "Products Gallery" },
               { to: "/certifications" as const, label: "Certifications" },
             ].map((item) => (
               <li key={item.to}>
