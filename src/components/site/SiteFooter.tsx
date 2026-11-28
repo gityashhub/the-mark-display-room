@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2, Globe2, Mail, MapPin, MessageCircle, PackageCheck, Phone, ShieldCheck } from "lucide-react";
-import logo from "@/assets/novaspark-logo.jpg";
+import logoMark from "@/assets/novaspark-mark.png";
 import { Button } from "@/components/ui/button";
 import { getWhatsAppUrl, siteConfig } from "@/config/site";
 import { products } from "@/lib/products";
@@ -21,8 +21,18 @@ export function SiteFooter() {
       <div className="container-page grid grid-cols-1 gap-10 py-12 sm:grid-cols-2 sm:py-16 lg:grid-cols-12">
         {/* Brand column */}
         <div className="sm:col-span-2 lg:col-span-5">
-          <Link to="/" className="inline-block rounded-2xl bg-white p-3 shadow-soft transition-transform duration-300 hover:scale-[1.02]">
-            <img src={logo} alt="NOVASPARK logo" className="h-14 w-auto object-contain" />
+          <Link to="/" className="group inline-flex items-center gap-3.5 rounded-2xl transition-transform duration-300 hover:scale-[1.01]">
+            <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-white p-1.5 shadow-soft sm:size-16 sm:p-2">
+              <img src={logoMark} alt="NOVASPARK emblem" className="h-full w-full object-contain" />
+            </span>
+            <div className="notranslate flex flex-col" translate="no">
+              <span className="font-display text-xl font-extrabold leading-none tracking-[0.04em] text-white sm:text-2xl">
+                NOVASPARK
+              </span>
+              <span className="mt-1.5 text-[11px] font-bold uppercase leading-none tracking-[0.22em] text-gold">
+                AGRI EXIM LLP
+              </span>
+            </div>
           </Link>
           <p className="mt-5 text-xs font-bold uppercase tracking-[0.2em] text-gold">
             Excellence in Export • Trust Across Borders

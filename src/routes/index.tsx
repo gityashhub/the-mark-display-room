@@ -91,8 +91,8 @@ function Home() {
   return (
     <div className="animate-page-enter">
       {/* Executive Corporate Export Hero */}
-      <section className="border-b border-border bg-[#FAF9F6] lg:flex lg:min-h-[calc(100svh-9.25rem)] lg:items-center">
-        <div className="container-page grid items-center gap-8 py-8 md:py-10 lg:grid-cols-12 lg:gap-12 lg:py-8">
+      <section className="border-b border-border bg-[#FAF9F6] lg:flex lg:min-h-[calc(100svh-9.75rem)] lg:items-center">
+        <div className="container-page grid items-center gap-8 py-8 sm:py-10 md:py-12 lg:grid-cols-12 lg:gap-12 lg:py-10">
           {/* Left Business Copy & Credentials */}
           <div className="fade-up lg:col-span-6">
             <div className="flex items-center gap-3">
@@ -190,7 +190,7 @@ function Home() {
 
       {/* Static Institutional Accreditation Bar */}
       <div className="border-b border-primary/20 bg-primary text-primary-foreground">
-        <div className="container-page grid grid-cols-1 gap-2.5 py-3.5 text-xs font-semibold sm:flex sm:flex-wrap sm:items-center sm:justify-around sm:gap-x-8 sm:gap-y-2 sm:py-3">
+        <div className="container-page grid grid-cols-1 gap-2.5 py-3.5 text-xs font-semibold sm:grid-cols-2 sm:gap-3 lg:flex lg:flex-wrap lg:items-center lg:justify-between lg:gap-x-6 lg:gap-y-2 lg:py-3">
           <Link to="/certifications" hash="apeda" className="inline-flex items-center gap-2 transition-colors hover:text-gold">
             <BadgeCheck className="size-4 text-gold" />
             <span>

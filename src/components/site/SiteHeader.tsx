@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowRight, ChevronDown, Mail, Menu, PackageCheck, Phone, Sparkles, X } from "lucide-react";
-import logo from "@/assets/novaspark-logo.jpg";
+import logoMark from "@/assets/novaspark-mark.png";
 import { LanguageSwitcher } from "@/components/site/LanguageSwitcher";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
@@ -81,17 +81,25 @@ export function SiteHeader() {
         )}
       >
         {/* Main sticky navigation row — constant height prevents layout shift oscillation */}
-        <div className="container-page flex h-16 items-center justify-between gap-2 sm:gap-4">
+        <div className="container-page flex h-16 items-center justify-between gap-2 sm:h-[72px] sm:gap-4">
           <Link
             to="/"
-            className="group shrink-0 rounded-lg transition-transform duration-300 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70"
-            aria-label="NOVASPARK home"
+            className="group flex shrink-0 items-center gap-2.5 rounded-xl py-1 pr-1 transition-transform duration-300 hover:scale-[1.01] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 sm:gap-3"
+            aria-label="NOVASPARK Agri Exim LLP home"
           >
             <img
-              src={logo}
-              alt="NOVASPARK Agri Exim LLP logo"
-              className="h-10 w-auto object-contain mix-blend-multiply sm:h-12"
+              src={logoMark}
+              alt="NOVASPARK emblem"
+              className="size-11 shrink-0 object-contain transition-transform duration-300 group-hover:scale-105 sm:size-12 lg:size-[52px]"
             />
+            <div className="notranslate flex flex-col" translate="no">
+              <span className="font-display text-base font-extrabold leading-none tracking-[0.04em] text-primary sm:text-lg xl:text-[19px]">
+                NOVASPARK
+              </span>
+              <span className="mt-1 text-[9px] font-bold uppercase leading-none tracking-[0.2em] text-gold-deep sm:text-[10px]">
+                AGRI EXIM LLP
+              </span>
+            </div>
           </Link>
 
         {/* Desktop navigation */}
@@ -109,7 +117,7 @@ export function SiteHeader() {
                   <Link
                     to={n.to}
                     className={cn(
-                      "group relative inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 xl:px-3.5 xl:text-sm",
+                      "group relative inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-[12.5px] font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 xl:px-3.5 xl:text-sm",
                       isActive
                         ? "bg-gold-soft/75 text-primary"
                         : "text-foreground/75 hover:bg-surface hover:text-primary",
@@ -191,7 +199,7 @@ export function SiteHeader() {
                 to={n.to}
                 activeOptions={{ exact: n.to === "/" }}
                 className={cn(
-                  "group relative whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 xl:px-3.5 xl:text-sm",
+                  "group relative whitespace-nowrap rounded-lg px-2 py-2 text-[12.5px] font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 xl:px-3.5 xl:text-sm",
                   isActive
                     ? "bg-gold-soft/75 text-primary"
                     : "text-foreground/75 hover:bg-surface hover:text-primary",
@@ -210,11 +218,11 @@ export function SiteHeader() {
         </nav>
 
         {/* Right actions: global language selector, primary quote CTA & mobile trigger */}
-        <div className="flex items-center gap-2 sm:gap-2.5">
+        <div className="flex items-center gap-1.5 sm:gap-2.5">
           <LanguageSwitcher />
-          <Button asChild size="default" className="btn-sheen hidden gap-2 rounded-xl bg-primary px-5 shadow-soft hover:-translate-y-0.5 hover:shadow-lift lg:inline-flex">
+          <Button asChild size="default" className="btn-sheen hidden gap-1.5 rounded-xl bg-primary px-3.5 text-xs shadow-soft hover:-translate-y-0.5 hover:shadow-lift lg:inline-flex xl:gap-2 xl:px-5 xl:text-sm">
             <Link to="/contact" search={{ product: undefined }}>
-              <Sparkles className="size-3.5 text-gold" />
+              <Sparkles className="hidden size-3.5 text-gold xl:inline" />
               <span>Request a Quote</span>
               <ArrowRight className="size-4" />
             </Link>
