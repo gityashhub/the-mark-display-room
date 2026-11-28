@@ -1,13 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Reveal } from "@/components/site/Motion";
 import { PageHeader } from "@/components/site/PageHeader";
+import { FinalCta } from "@/components/site/shared";
 import { products } from "@/lib/products";
 
 export const Route = createFileRoute("/products")({
   head: () => ({
     meta: [
       { title: "Our Products — Banana, Pomegranate, Onion, Chilli | NOVASPARK" },
-      { name: "description", content: "Explore NOVASPARK's range of fresh fruits and vegetables for wholesale and international trade." },
+      {
+        name: "description",
+        content: "Explore NOVASPARK's range of fresh fruits and vegetables for wholesale and international trade.",
+      },
       { property: "og:title", content: "Our Products | NOVASPARK" },
       { property: "og:description", content: "Fresh bananas, pomegranates, onions and chillies for international buyers." },
     ],
@@ -17,30 +23,82 @@ export const Route = createFileRoute("/products")({
 
 function Products() {
   return (
-    <>
-      <PageHeader eyebrow="Product Catalogue" title="Our Products" description="Explore NOVASPARK's range of fresh fruits and vegetables for wholesale and international trade." />
-      <div className="container-page space-y-24 py-20 md:py-28">
+    <div className="animate-page-enter">
+      <PageHeader
+        crumb="Products"
+        eyebrow="Product Catalogue"
+        badge="Fresh Produce Supply"
+        title="Our Fresh Produce"
+        description="Explore NOVASPARK's range of fresh fruits and vegetables for wholesale and international trade."
+      />
+
+      {/* Sticky Quick-Jump Product Anchor Bar */}
+      <div className="sticky top-16 z-30 border-b border-border/80 bg-background/95 backdrop-blur-md">
+        <div className="container-page flex items-center justify-between gap-2 py-2.5 sm:py-3">
+          <div className="flex flex-1 items-center gap-2 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
+            <span className="mr-1 hidden shrink-0 text-xs font-bold uppercase tracking-wider text-muted-foreground sm:inline">
+              Products:
+            </span>
+            {products.map((p, idx) => (
+              <a
+                key={p.name}
+                href={`#${p.name.toLowerCase()}`}
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-bold text-primary transition-all hover:border-gold hover:bg-gold-soft/80 sm:px-3.5"
+              >
+                <span className="text-[10px] text-gold-deep">0{idx + 1}</span>
+                <span>{p.name}</span>
+              </a>
+            ))}
+          </div>
+          <Button asChild size="sm" variant="gold" className="hidden shrink-0 sm:inline-flex">
+            <Link to="/contact" search={{ product: "Multiple Products" }}>
+              <Sparkles className="size-3.5" /> Mixed Product Quote
+            </Link>
+          </Button>
+        </div>
+      </div>
+
+      {/* Product Showcase Sections: Clean Photo, Name, Brief Description & Enquiry CTA */}
+      <div className="container-page space-y-10 py-12 sm:space-y-14 sm:py-16 md:space-y-20 md:py-20">
         {products.map((p, i) => (
-          <article key={p.name} id={p.name.toLowerCase()} className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
-            <img src={p.image} alt={p.alt} loading="lazy" className={`aspect-[4/3] w-full rounded-3xl object-cover shadow-soft ${i % 2 ? "lg:order-2" : ""}`} />
-            <div>
-              <p className="eyebrow">Product 0{i + 1}</p>
-              <h2 className="mt-3 text-3xl font-extrabold text-primary md:text-4xl">{p.name}</h2>
-              <p className="mt-3 font-medium text-foreground">{p.short}</p>
-              <p className="mt-3 leading-relaxed text-muted-foreground">{p.overview}</p>
-              <dl className="mt-6 divide-y divide-border rounded-2xl border border-border bg-surface text-sm">
-                {p.specs.map((s) => (
-                  <div key={s.label} className="grid grid-cols-5 gap-3 px-5 py-3">
-                    <dt className="col-span-2 font-semibold text-primary">{s.label}</dt>
-                    <dd className="col-span-3 text-muted-foreground">{s.value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <Button asChild size="lg" className="mt-6"><Link to="/contact" search={{ product: p.name }}>Request a Quote</Link></Button>
-            </div>
-          </article>
+          <Reveal key={p.name}>
+            <article
+              id={p.name.toLowerCase()}
+              className="scroll-mt-32 grid items-center gap-6 rounded-2xl border border-border/80 bg-card p-5 shadow-soft transition-all duration-300 hover:border-gold/50 hover:shadow-lift sm:gap-8 sm:rounded-3xl sm:p-8 md:p-10 lg:grid-cols-12 lg:gap-12"
+            >
+              {/* Product Photo */}
+              <div className={`lg:col-span-6 ${i % 2 ? "lg:order-2" : ""}`}>
+                <div className="group overflow-hidden rounded-2xl border border-border bg-muted">
+                  <img
+                    src={p.image}
+                    alt={p.alt}
+                    loading="lazy"
+                    className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+              </div>
+
+              {/* Name & Brief Description */}
+              <div className="lg:col-span-6">
+                <p className="eyebrow">Product 0{i + 1}</p>
+                <h2 className="mt-3 text-3xl font-extrabold text-primary md:text-4xl">{p.name}</h2>
+                <p className="mt-4 text-base font-semibold leading-relaxed text-foreground md:text-lg">{p.short}</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">{p.overview}</p>
+
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <Button asChild size="lg" className="btn-sheen">
+                    <Link to="/contact" search={{ product: p.name }}>
+                      Request a Quote <ArrowRight className="size-4" />
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+            </article>
+          </Reveal>
         ))}
       </div>
-    </>
+
+      <FinalCta />
+    </div>
   );
 }

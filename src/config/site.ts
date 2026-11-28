@@ -6,9 +6,9 @@ export const siteConfig = {
   description:
     "NOVASPARK focuses on fresh-produce trading, connecting agricultural products with commercial buyers and markets around the world.",
   contact: {
-    address: null as string | null, // [ADD ADDRESS LATER]
-    email: null as string | null, // [ADD EMAIL LATER]
-    phone: null as string | null, // [ADD PHONE NUMBER LATER]
+    address: "160, Bhakti Nagar, W 630, ORI - 393145, Amletha, Nandod, Narmada (Gujarat) India" as string | null,
+    email: "novasparkagriexim@gmail.com" as string | null,
+    phone: "+91 83203 27722" as string | null,
     whatsapp: null as string | null, // [ADD WHATSAPP NUMBER LATER]
     hours: null as string | null, // [ADD BUSINESS HOURS LATER]
   },

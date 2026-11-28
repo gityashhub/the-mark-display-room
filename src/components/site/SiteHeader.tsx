@@ -1,70 +1,303 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
-import logo from "@/assets/novaspark-logo.jpg.asset.json";
+import { ArrowRight, ChevronDown, Mail, Menu, PackageCheck, Phone, Sparkles, X } from "lucide-react";
+import logo from "@/assets/novaspark-logo.jpg";
+import { LanguageSwitcher } from "@/components/site/LanguageSwitcher";
 import { Button } from "@/components/ui/button";
+import { siteConfig } from "@/config/site";
+import { products } from "@/lib/products";
 import { cn } from "@/lib/utils";
 
 const nav = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About Us" },
   { to: "/products", label: "Products" },
-  { to: "/approach", label: "Our Approach" },
+  { to: "/certifications", label: "Certifications" },
   { to: "/contact", label: "Contact Us" },
 ] as const;
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [productsOpen, setProductsOpen] = useState(false);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 12);
+    const on = () => setScrolled(window.scrollY > 32);
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
 
+  useEffect(() => {
+    setOpen(false);
+    setProductsOpen(false);
+  }, [pathname]);
+
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 border-b bg-background/95 backdrop-blur transition-all duration-300",
-        scrolled ? "border-border shadow-soft" : "border-transparent",
-      )}
-    >
-      <div className={cn("container-page flex items-center justify-between gap-6 transition-all duration-300", scrolled ? "h-16" : "h-20")}>
-        <Link to="/" className="shrink-0" aria-label="NOVASPARK home">
-          <img src={logo.url} alt="NOVASPARK Agri Exim LLP logo" className={cn("w-auto transition-all duration-300", scrolled ? "h-11" : "h-14")} />
-        </Link>
-        <nav className="hidden items-center gap-8 lg:flex">
-          {nav.map((n) => (
-            <Link
-              key={n.to}
-              to={n.to}
-              activeOptions={{ exact: n.to === "/" }}
-              className="text-sm font-medium text-foreground/75 transition-colors hover:text-primary data-[status=active]:text-primary"
-            >
-              {n.label}
-            </Link>
-          ))}
-          <Button asChild>
-            <Link to="/contact" search={{ product: undefined }}>Request a Quote</Link>
-          </Button>
-        </nav>
-        <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen((o) => !o)} aria-label="Toggle menu" aria-expanded={open}>
-          {open ? <X className="size-6" /> : <Menu className="size-6" />}
-        </Button>
+    <>
+      {/* Top trade utility strip — scrolls away naturally so sticky navbar never jitters */}
+      <div className="bg-primary text-primary-foreground">
+        <div className="container-page flex h-8 items-center justify-between gap-3 text-[11px] font-medium tracking-wide">
+          <div className="flex min-w-0 items-center gap-2 truncate">
+            <span className="relative flex size-2 shrink-0">
+              <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
+            </span>
+            <span className="truncate">Global Fresh Produce Export • Direct Commercial Supply</span>
+          </div>
+          <div className="flex shrink-0 items-center gap-4 text-primary-foreground/90">
+            {siteConfig.contact.phone && (
+              <a
+                href={`tel:${siteConfig.contact.phone.replace(/\s+/g, "")}`}
+                className="notranslate inline-flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-gold"
+                translate="no"
+              >
+                <Phone className="size-3.5 text-gold" />
+                <span className="hidden sm:inline">{siteConfig.contact.phone}</span>
+              </a>
+            )}
+            {siteConfig.contact.email && (
+              <a
+                href={`mailto:${siteConfig.contact.email}`}
+                className="notranslate hidden items-center gap-1.5 whitespace-nowrap transition-colors hover:text-gold lg:inline-flex"
+                translate="no"
+              >
+                <Mail className="size-3.5 text-gold" />
+                <span>{siteConfig.contact.email}</span>
+              </a>
+            )}
+            <span className="hidden items-center gap-1.5 whitespace-nowrap text-gold xl:inline-flex">
+              <Sparkles className="size-3.5" /> Excellence in Export
+            </span>
+          </div>
+        </div>
       </div>
-      {open && (
-        <nav className="container-page flex flex-col gap-1 border-t border-border pb-5 pt-3 lg:hidden">
-          {nav.map((n) => (
-            <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="rounded-md px-2 py-2.5 font-medium hover:bg-secondary">
-              {n.label}
-            </Link>
-          ))}
-          <Button asChild className="mt-2">
-            <Link to="/contact" search={{ product: undefined }} onClick={() => setOpen(false)}>Request a Quote</Link>
-          </Button>
+
+      <header
+        className={cn(
+          "sticky top-0 z-50 border-b bg-background/95 backdrop-blur-md transition-shadow duration-200",
+          scrolled ? "border-border/90 shadow-soft" : "border-border/50",
+        )}
+      >
+        {/* Main sticky navigation row — constant height prevents layout shift oscillation */}
+        <div className="container-page flex h-16 items-center justify-between gap-2 sm:gap-4">
+          <Link
+            to="/"
+            className="group shrink-0 rounded-lg transition-transform duration-300 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70"
+            aria-label="NOVASPARK home"
+          >
+            <img
+              src={logo}
+              alt="NOVASPARK Agri Exim LLP logo"
+              className="h-10 w-auto object-contain mix-blend-multiply sm:h-12"
+            />
+          </Link>
+
+        {/* Desktop navigation */}
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+          {nav.map((n) => {
+            const isActive = n.to === "/" ? pathname === "/" : pathname.startsWith(n.to);
+            if (n.to === "/products") {
+              return (
+                <div
+                  key={n.to}
+                  className="relative"
+                  onMouseEnter={() => setProductsOpen(true)}
+                  onMouseLeave={() => setProductsOpen(false)}
+                >
+                  <Link
+                    to={n.to}
+                    className={cn(
+                      "group relative inline-flex items-center gap-1 rounded-lg px-3.5 py-2 text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70",
+                      isActive
+                        ? "bg-gold-soft/75 text-primary"
+                        : "text-foreground/75 hover:bg-surface hover:text-primary",
+                    )}
+                  >
+                    <span>{n.label}</span>
+                    <ChevronDown
+                      className={cn("size-3.5 transition-transform duration-200", productsOpen && "rotate-180 text-gold-deep")}
+                    />
+                    <span
+                      className={cn(
+                        "absolute bottom-1 left-3.5 right-3.5 h-0.5 rounded-full bg-gold transition-transform duration-300",
+                        isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
+                      )}
+                    />
+                  </Link>
+
+                  {/* Interactive Products Mega-Dropdown */}
+                  <div
+                    className={cn(
+                      "absolute left-1/2 top-full pt-2 transition-all duration-200 -translate-x-1/2",
+                      productsOpen ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0",
+                    )}
+                  >
+                    <div className="w-[460px] overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-lift">
+                      <div className="mb-3 flex items-center justify-between border-b border-border/70 pb-2.5">
+                        <div>
+                          <p className="text-xs font-bold uppercase tracking-widest text-gold-deep">Export Catalogue</p>
+                          <p className="text-xs text-muted-foreground">Select produce to inspect trade specifications</p>
+                        </div>
+                        <Link
+                          to="/products"
+                          className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:text-gold-deep"
+                        >
+                          All Products <ArrowRight className="size-3" />
+                        </Link>
+                      </div>
+                      <div className="grid grid-cols-2 gap-2.5">
+                        {products.map((p) => (
+                          <Link
+                            key={p.name}
+                            to="/products"
+                            hash={p.name.toLowerCase()}
+                            className="group/item flex items-center gap-3 rounded-xl border border-transparent bg-surface/65 p-2.5 transition-all hover:border-gold/40 hover:bg-gold-soft/45"
+                          >
+                            <img
+                              src={p.image}
+                              alt={p.alt}
+                              className="size-12 shrink-0 rounded-lg object-cover shadow-xs transition-transform duration-300 group-hover/item:scale-105"
+                            />
+                            <div className="min-w-0">
+                              <p className="text-sm font-bold text-primary group-hover/item:text-gold-deep">{p.name}</p>
+                              <p className="truncate text-[11px] text-muted-foreground">Explore {p.plural.toLowerCase()}</p>
+                            </div>
+                          </Link>
+                        ))}
+                      </div>
+                      <div className="mt-3 flex items-center justify-between rounded-xl bg-primary px-3.5 py-2.5 text-xs text-primary-foreground">
+                        <span className="inline-flex items-center gap-1.5 font-medium">
+                          <PackageCheck className="size-4 text-gold" /> Mixed container shipments available
+                        </span>
+                        <Link
+                          to="/contact"
+                          search={{ product: "Multiple Products" }}
+                          className="font-bold text-gold hover:underline"
+                        >
+                          Enquire →
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            }
+
+            return (
+              <Link
+                key={n.to}
+                to={n.to}
+                activeOptions={{ exact: n.to === "/" }}
+                className={cn(
+                  "group relative rounded-lg px-3.5 py-2 text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70",
+                  isActive
+                    ? "bg-gold-soft/75 text-primary"
+                    : "text-foreground/75 hover:bg-surface hover:text-primary",
+                )}
+              >
+                {n.label}
+                <span
+                  className={cn(
+                    "absolute bottom-1 left-3.5 right-3.5 h-0.5 rounded-full bg-gold transition-transform duration-300",
+                    isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
+                  )}
+                />
+              </Link>
+            );
+          })}
         </nav>
-      )}
+
+        {/* Right actions: global language selector, primary quote CTA & mobile trigger */}
+        <div className="flex items-center gap-2 sm:gap-2.5">
+          <LanguageSwitcher />
+          <Button asChild size="default" className="btn-sheen hidden gap-2 rounded-xl bg-primary px-5 shadow-soft hover:-translate-y-0.5 hover:shadow-lift lg:inline-flex">
+            <Link to="/contact" search={{ product: undefined }}>
+              <Sparkles className="size-3.5 text-gold" />
+              <span>Request a Quote</span>
+              <ArrowRight className="size-4" />
+            </Link>
+          </Button>
+          <Button
+            variant="outline"
+            size="icon"
+            className="lg:hidden"
+            onClick={() => setOpen((o) => !o)}
+            aria-label="Toggle menu"
+            aria-expanded={open}
+          >
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          </Button>
+        </div>
+      </div>
+
+      {/* Mobile Drawer Navigation */}
+      <div
+        className={cn(
+          "overflow-y-auto border-t border-border/70 bg-background transition-all duration-300 lg:hidden",
+          open ? "max-h-[calc(100dvh-4rem)] opacity-100" : "max-h-0 overflow-hidden border-t-0 opacity-0",
+        )}
+      >
+        <nav className="container-page flex flex-col gap-1 py-4" aria-label="Mobile navigation">
+          {nav.map((n) => {
+            const isActive = n.to === "/" ? pathname === "/" : pathname.startsWith(n.to);
+            return (
+              <Link
+                key={n.to}
+                to={n.to}
+                onClick={() => setOpen(false)}
+                className={cn(
+                  "flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors",
+                  isActive ? "bg-gold-soft/80 text-primary" : "text-foreground/80 hover:bg-surface",
+                )}
+              >
+                <span>{n.label}</span>
+                {isActive && <span className="size-2 rounded-full bg-gold" />}
+              </Link>
+            );
+          })}
+
+          <div className="mt-2 border-t border-border/70 pt-3">
+            <p className="mb-2 px-1 text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Quick Produce</p>
+            <div className="grid grid-cols-2 gap-2">
+              {products.map((p) => (
+                <Link
+                  key={p.name}
+                  to="/products"
+                  hash={p.name.toLowerCase()}
+                  onClick={() => setOpen(false)}
+                  className="flex items-center gap-2 rounded-xl border border-border/70 bg-surface/60 p-2 text-xs font-semibold text-primary"
+                >
+                  <img src={p.image} alt={p.alt} className="size-8 rounded-md object-cover" />
+                  <span>{p.name}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <Button asChild size="lg" variant="gold" className="mt-4 w-full">
+            <Link to="/contact" search={{ product: undefined }} onClick={() => setOpen(false)}>
+              Request a Quote <ArrowRight className="size-4" />
+            </Link>
+          </Button>
+
+          {(siteConfig.contact.phone || siteConfig.contact.email) && (
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-4 border-t border-border/70 pt-3 text-xs font-semibold text-primary">
+              {siteConfig.contact.phone && (
+                <a href={`tel:${siteConfig.contact.phone.replace(/\s+/g, "")}`} className="notranslate inline-flex items-center gap-1.5" translate="no">
+                  <Phone className="size-3.5 text-gold-deep" /> {siteConfig.contact.phone}
+                </a>
+              )}
+              {siteConfig.contact.email && (
+                <a href={`mailto:${siteConfig.contact.email}`} className="notranslate inline-flex items-center gap-1.5" translate="no">
+                  <Mail className="size-3.5 text-gold-deep" /> {siteConfig.contact.email}
+                </a>
+              )}
+            </div>
+          )}
+        </nav>
+      </div>
     </header>
+    </>
   );
 }

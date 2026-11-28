@@ -12,21 +12,13 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design system definition.
- *
- * The design lives in this file: oklch color tokens on the shadcn variables
- * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
- * new tokens as needed, font tokens, and custom styles and animations.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
+ * Design system definition — NOVASPARK AGRI EXIM LLP
+ * Palette harmonized with the NOVASPARK brand emblem:
+ *   - Primary: Executive Maritime Navy
+ *   - Gold: Harvest Gold / Spark Amber
+ *   - Leaf: Botanical Fresh Produce Emerald
+ *   - Ocean: Maritime Trade Blue
  * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
  */
 
 @theme inline {
@@ -57,11 +49,18 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-leaf: var(--leaf);
+  --color-leaf-soft: var(--leaf-soft);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-gold-soft: var(--gold-soft);
+  --color-ocean: var(--ocean);
   --color-surface: var(--surface);
   --color-primary-glow: var(--primary-glow);
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Manrope", ui-sans-serif, system-ui, sans-serif;
   --shadow-soft: var(--shadow-soft);
   --shadow-lift: var(--shadow-lift);
+  --shadow-gold: var(--shadow-gold);
   --color-ring-offset-background: var(--background);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -76,34 +75,42 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --animate-accordion-down: accordion-down 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-accordion-up: accordion-up 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root {
   --radius: 0.75rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.29 0.02 155);
+  --background: oklch(0.997 0.002 95);
+  --foreground: oklch(0.22 0.035 245);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.29 0.02 155);
+  --card-foreground: oklch(0.22 0.035 245);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.29 0.02 155);
-  --primary: oklch(0.35 0.06 158);
-  --primary-foreground: oklch(0.99 0.005 140);
-  --primary-glow: oklch(0.55 0.08 148);
-  --secondary: oklch(0.95 0.015 140);
-  --secondary-foreground: oklch(0.35 0.06 158);
-  --muted: oklch(0.975 0.006 130);
-  --muted-foreground: oklch(0.5 0.02 155);
-  --accent: oklch(0.95 0.015 140);
-  --accent-foreground: oklch(0.35 0.06 158);
-  --leaf: oklch(0.55 0.08 148);
-  --surface: oklch(0.975 0.006 130);
+  --popover-foreground: oklch(0.22 0.035 245);
+  --primary: oklch(0.24 0.058 246);
+  --primary-foreground: oklch(0.99 0.004 95);
+  --primary-glow: oklch(0.50 0.125 152);
+  --secondary: oklch(0.955 0.015 142);
+  --secondary-foreground: oklch(0.24 0.058 246);
+  --muted: oklch(0.97 0.006 235);
+  --muted-foreground: oklch(0.47 0.024 245);
+  --accent: oklch(0.96 0.025 82);
+  --accent-foreground: oklch(0.24 0.058 246);
+  --leaf: oklch(0.49 0.125 152);
+  --leaf-soft: oklch(0.955 0.025 148);
+  --gold: oklch(0.75 0.16 74);
+  --gold-deep: oklch(0.64 0.155 66);
+  --gold-soft: oklch(0.965 0.035 82);
+  --ocean: oklch(0.58 0.14 235);
+  --surface: oklch(0.978 0.005 100);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.91 0.012 140);
-  --input: oklch(0.89 0.014 140);
-  --ring: oklch(0.55 0.08 148);
-  --shadow-soft: 0 1px 2px oklch(0.29 0.02 155 / 0.04), 0 12px 32px -12px oklch(0.29 0.02 155 / 0.14);
-  --shadow-lift: 0 2px 4px oklch(0.29 0.02 155 / 0.05), 0 24px 48px -16px oklch(0.35 0.06 158 / 0.25);
+  --border: oklch(0.90 0.012 240);
+  --input: oklch(0.88 0.014 240);
+  --ring: oklch(0.75 0.16 74);
+  --shadow-soft: 0 1px 3px oklch(0.24 0.058 246 / 0.05), 0 12px 32px -12px oklch(0.24 0.058 246 / 0.12);
+  --shadow-lift: 0 4px 12px oklch(0.24 0.058 246 / 0.06), 0 24px 52px -14px oklch(0.24 0.058 246 / 0.22);
+  --shadow-gold: 0 8px 28px -6px oklch(0.75 0.16 74 / 0.35);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -120,6 +127,10 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   * {
     border-color: var(--color-border);
   }
@@ -127,12 +138,15 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
   }
-}
 
-@layer base {
-  body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-  h1, h2, h3, h4 { letter-spacing: -0.025em; }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
 }
 
 @utility container-page {
@@ -148,14 +162,107 @@
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--leaf);
+  color: var(--gold-deep);
+}
+
+@utility bg-hero-mesh {
+  background-color: var(--surface);
+  background-image:
+    radial-gradient(60% 60% at 10% 10%, oklch(0.96 0.04 82 / 0.65) 0%, transparent 70%),
+    radial-gradient(50% 50% at 92% 18%, oklch(0.94 0.045 148 / 0.55) 0%, transparent 68%),
+    radial-gradient(45% 45% at 75% 90%, oklch(0.95 0.03 235 / 0.45) 0%, transparent 70%);
+}
+
+@utility bg-grid-subtle {
+  background-image:
+    linear-gradient(to right, oklch(0.24 0.058 246 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.24 0.058 246 / 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@utility text-gradient-gold {
+  background-image: linear-gradient(125deg, oklch(0.60 0.16 62), oklch(0.76 0.165 76));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 @utility fade-up {
-  animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: fade-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@utility animate-page-enter {
+  animation: page-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@utility animate-float-slow {
+  animation: float-slow 5.5s ease-in-out infinite;
+}
+
+@utility animate-float-delayed {
+  animation: float-slow 6.5s ease-in-out 1.4s infinite;
+}
+
+@utility animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+
+@utility btn-sheen {
+  position: relative;
+  overflow: hidden;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(105deg, transparent 25%, oklch(1 0 0 / 0.22) 50%, transparent 75%);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  &:hover::after {
+    transform: translateX(100%);
+  }
 }
 
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(14px); }
+  from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: none; }
 }
+
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes accordion-down {
+  from { height: 0; opacity: 0; }
+  to { height: var(--radix-accordion-content-height); opacity: 1; }
+}
+
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); opacity: 1; }
+  to { height: 0; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .fade-up,
+  .animate-page-enter,
+  .animate-float-slow,
+  .animate-float-delayed,
+  .animate-marquee {
+    animation: none !important;
+  }
+}
+

@@ -6,6 +6,13 @@ export const QUANTITY_UNITS = ["KG", "MT", "Containers", "Other"] as const;
 
 const optionalText = (max: number) => z.string().trim().max(max).optional().transform((value) => value || null);
 
+export const contactEnquirySchema = z.object({
+  full_name: z.string().trim().min(1, "Please enter your name").max(120),
+  email: z.string().trim().email("Please enter a valid email address").max(255),
+  phone: z.string().trim().regex(/^\+?[0-9\s\-()]{5,30}$/, "Please enter a valid phone number"),
+  message: z.string().trim().min(1, "Please enter your message").max(2000),
+});
+
 export const tradeInquirySchema = z.object({
   full_name: z.string().trim().min(1, "Please enter your full name").max(120),
   company_name: z.string().trim().min(1, "Please enter your company name").max(160),

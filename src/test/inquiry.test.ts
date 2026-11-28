@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { tradeInquirySchema } from "@/lib/inquiry";
+import { contactEnquirySchema, tradeInquirySchema } from "@/lib/inquiry";
 import { products } from "@/lib/products";
 
 const validInquiry = {
@@ -29,5 +29,17 @@ describe("trade enquiry requirements", () => {
     expect(tradeInquirySchema.safeParse({ ...validInquiry, buyer_type: "" }).success).toBe(false);
     expect(tradeInquirySchema.safeParse({ ...validInquiry, product: "" }).success).toBe(false);
     expect(tradeInquirySchema.safeParse(validInquiry).success).toBe(true);
+  });
+
+  it("validates the simplified four-field contact enquiry form", () => {
+    const simple = {
+      full_name: "Amina Buyer",
+      email: "amina@example.com",
+      phone: "+44 20 1234 5678",
+      message: "Interested in fresh bananas.",
+    };
+    expect(contactEnquirySchema.safeParse(simple).success).toBe(true);
+    expect(contactEnquirySchema.safeParse({ ...simple, message: "" }).success).toBe(false);
+    expect(contactEnquirySchema.safeParse({ ...simple, email: "bad" }).success).toBe(false);
   });
 });
