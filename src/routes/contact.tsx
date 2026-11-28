@@ -21,7 +21,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { contactEnquirySchema, tradeInquirySchema } from "@/lib/inquiry";
 import { PRODUCT_OPTIONS } from "@/lib/products";
-import { siteConfig } from "@/config/site";
+import { getWhatsAppUrl, siteConfig } from "@/config/site";
 
 export const Route = createFileRoute("/contact")({
   validateSearch: (s: Record<string, unknown>): { product: string | undefined } => ({
@@ -163,10 +163,17 @@ function Contact() {
                     ? `tel:${String(v).replace(/\s+/g, "")}`
                     : k === "Email"
                       ? `mailto:${v}`
-                      : undefined;
+                      : k === "WhatsApp"
+                        ? (getWhatsAppUrl(product ? `Hello NOVASPARK AGRI EXIM LLP, I would like to enquire about ${product}.` : undefined) ?? undefined)
+                        : undefined;
+                const isExternal = k === "WhatsApp";
                 return (
                   <li key={k} className="flex items-start gap-3.5">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-gold text-primary shadow-xs">
+                    <span
+                      className={`grid size-10 shrink-0 place-items-center rounded-full shadow-xs ${
+                        isExternal ? "bg-[#25D366] text-white" : "bg-gold text-primary"
+                      }`}
+                    >
                       <I className="size-4.5" />
                     </span>
                     <div className="min-w-0">
@@ -174,6 +181,8 @@ function Contact() {
                       {href ? (
                         <a
                           href={href}
+                          target={isExternal ? "_blank" : undefined}
+                          rel={isExternal ? "noopener noreferrer" : undefined}
                           className="notranslate mt-0.5 block break-all text-sm font-bold text-primary transition-colors hover:text-gold-deep"
                           translate="no"
                         >

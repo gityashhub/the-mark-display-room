@@ -9,7 +9,19 @@ export const siteConfig = {
     address: "160, Bhakti Nagar, W 630, ORI - 393145, Amletha, Nandod, Narmada (Gujarat) India" as string | null,
     email: "novasparkagriexim@gmail.com" as string | null,
     phone: "+91 83203 27722" as string | null,
-    whatsapp: null as string | null, // [ADD WHATSAPP NUMBER LATER]
+    whatsapp: "+91 83203 27722" as string | null,
     hours: null as string | null, // [ADD BUSINESS HOURS LATER]
   },
 };
+
+const DEFAULT_WHATSAPP_MESSAGE =
+  "Hello NOVASPARK AGRI EXIM LLP, I would like to enquire about your fresh produce exports.";
+
+/** Build an official wa.me enquiry URL using the configured WhatsApp number. */
+export function getWhatsAppUrl(message = DEFAULT_WHATSAPP_MESSAGE): string | null {
+  const raw = siteConfig.contact.whatsapp ?? siteConfig.contact.phone;
+  if (!raw) return null;
+  const digits = raw.replace(/\D/g, "");
+  if (!digits) return null;
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+}

@@ -174,7 +174,7 @@ export function BackToTop() {
       aria-label="Back to top"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       className={cn(
-        "fixed bottom-4 right-4 z-40 grid size-10 cursor-pointer place-items-center rounded-full border border-border bg-background/95 text-primary shadow-lift backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:bg-primary hover:text-primary-foreground sm:bottom-6 sm:right-6 sm:size-11",
+        "fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] right-4 z-40 grid size-11 cursor-pointer place-items-center rounded-full border border-border bg-background/95 text-primary shadow-lift backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:bg-primary hover:text-primary-foreground sm:bottom-[5.25rem] sm:right-6 sm:size-12 lg:bottom-[5.5rem] lg:right-[26px]",
         show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0",
       )}
     >

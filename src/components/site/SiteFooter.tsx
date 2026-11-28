@@ -1,12 +1,13 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, CheckCircle2, Globe2, Mail, MapPin, PackageCheck, Phone, ShieldCheck } from "lucide-react";
+import { ArrowRight, CheckCircle2, Globe2, Mail, MapPin, MessageCircle, PackageCheck, Phone, ShieldCheck } from "lucide-react";
 import logo from "@/assets/novaspark-logo.jpg";
 import { Button } from "@/components/ui/button";
-import { siteConfig } from "@/config/site";
+import { getWhatsAppUrl, siteConfig } from "@/config/site";
 import { products } from "@/lib/products";
 
 export function SiteFooter() {
   const c = siteConfig.contact;
+  const waUrl = getWhatsAppUrl();
   const details = [
     ["Address", c.address],
     ["Email", c.email],
@@ -109,6 +110,22 @@ export function SiteFooter() {
                 </a>
               </li>
             )}
+            {waUrl && c.whatsapp && (
+              <li>
+                <a
+                  href={waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="notranslate inline-flex items-center gap-2.5 font-semibold transition-colors hover:text-[#25D366]"
+                  translate="no"
+                >
+                  <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[#25D366] text-white">
+                    <MessageCircle className="size-3.5" />
+                  </span>
+                  <span>WhatsApp: {c.whatsapp}</span>
+                </a>
+              </li>
+            )}
             {c.email && (
               <li>
                 <a
@@ -146,10 +163,10 @@ export function SiteFooter() {
               <span>Sea reefer &amp; air freight ready</span>
             </li>
           </ul>
-          {details.filter(([k]) => !["Address", "Email", "Phone"].includes(String(k))).length > 0 && (
+          {details.filter(([k]) => !["Address", "Email", "Phone", "WhatsApp"].includes(String(k))).length > 0 && (
             <ul className="mt-3 space-y-1 text-xs text-primary-foreground/75">
               {details
-                .filter(([k]) => !["Address", "Email", "Phone"].includes(String(k)))
+                .filter(([k]) => !["Address", "Email", "Phone", "WhatsApp"].includes(String(k)))
                 .map(([k, v]) => (
                   <li key={k}>
                     <span className="font-semibold text-gold">{k}:</span> {v}
