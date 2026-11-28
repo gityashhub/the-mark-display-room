@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { z } from "zod";
 import { toast } from "sonner";
 import { CheckCircle2, Loader2, Mail, Phone, MapPin, Clock, MessageCircle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -8,11 +7,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { BUYER_TYPES, QUANTITY_UNITS, tradeInquirySchema } from "@/lib/inquiry";
 import { PRODUCT_OPTIONS } from "@/lib/products";
 import { siteConfig } from "@/config/site";
-
-const BUYER_TYPES = ["Importer", "Wholesaler", "Distributor", "Retailer", "Other"] as const;
-const UNITS = ["KG", "MT", "Containers", "Other"] as const;
 
 export const Route = createFileRoute("/contact")({
   validateSearch: (s: Record<string, unknown>): { product: string | undefined } => ({
@@ -29,24 +26,7 @@ export const Route = createFileRoute("/contact")({
   component: Contact,
 });
 
-const opt = (max: number) => z.string().trim().max(max).optional().transform((v) => (v ? v : null));
-const schema = z.object({
-  full_name: z.string().trim().min(1, "Please enter your full name").max(120),
-  company_name: z.string().trim().min(1, "Please enter your company name").max(160),
-  email: z.string().trim().email("Please enter a valid business email").max(255),
-  phone: z.string().trim().regex(/^\+?[0-9\s\-()]{5,30}$/, "Please enter a valid phone number with country code"),
-  country: z.string().trim().min(1, "Please enter your country").max(80),
-  buyer_type: z.enum(BUYER_TYPES, { message: "Please select a buyer type" }),
-  product: z.enum(PRODUCT_OPTIONS, { message: "Please select a product" }),
-  quantity: opt(60),
-  quantity_unit: z.enum(UNITS).optional().or(z.literal("")).transform((v) => (v ? v : null)),
-  packaging: opt(500),
-  destination: opt(160),
-  timeline: opt(120),
-  message: opt(2000),
-});
-
-function Field({ id, label, required, error, children }: { id: string; label: string; required?: boolean; error?: string; children: React.ReactNode }) {
+function Field({ id, label, required, error, children }: { id: string; label: string; required?: boolean; error?: string | undefined; children: React.ReactNode }) {
   return (
     <div className="space-y-2">
       <Label htmlFor={id} className="text-primary">{label}{required && <span className="text-leaf"> *</span>}</Label>
@@ -69,7 +49,7 @@ function Contact() {
     const fd = new FormData(e.currentTarget);
     if (fd.get("website")) return; // honeypot
     const raw = Object.fromEntries(fd.entries());
-    const parsed = schema.safeParse(raw);
+    const parsed = tradeInquirySchema.safeParse(raw);
     if (!parsed.success) {
       const errs: Record<string, string> = {};
       for (const issue of parsed.error.issues) errs[String(issue.path[0])] ??= issue.message;
@@ -79,14 +59,19 @@ function Contact() {
     }
     setErrors({});
     setLoading(true);
-    const { error } = await supabase.from("trade_inquiries").insert(parsed.data);
-    setLoading(false);
-    if (error) {
+    try {
+      const { error } = await supabase.from("trade_inquiries").insert(parsed.data);
+      if (error) {
+        toast.error("We couldn't send your enquiry. Please try again in a moment.");
+        return;
+      }
+      setDone(true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch {
       toast.error("We couldn't send your enquiry. Please try again in a moment.");
-      return;
+    } finally {
+      setLoading(false);
     }
-    setDone(true);
-    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   const c = siteConfig.contact;
@@ -154,7 +139,7 @@ function Contact() {
                   <Field id="quantity_unit" label="Unit">
                     <select id="quantity_unit" name="quantity_unit" defaultValue="" className={selectCls}>
                       <option value="">—</option>
-                      {UNITS.map((u) => <option key={u}>{u}</option>)}
+                      {QUANTITY_UNITS.map((u) => <option key={u}>{u}</option>)}
                     </select>
                   </Field>
                 </div>

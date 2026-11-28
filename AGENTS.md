@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+- Keep public content in TanStack file routes with shared navigation/footer and reusable product and inquiry modules, so page behavior and business content stay consistent.
+- Store public enquiry submissions in Lovable Cloud with anonymous insert-only access and bounded input validation, because visitors must be able to contact the business without accounts.

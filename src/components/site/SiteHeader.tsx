@@ -49,9 +49,9 @@ export function SiteHeader() {
             <Link to="/contact" search={{ product: undefined }}>Request a Quote</Link>
           </Button>
         </nav>
-        <button className="lg:hidden" onClick={() => setOpen((o) => !o)} aria-label="Toggle menu" aria-expanded={open}>
+        <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen((o) => !o)} aria-label="Toggle menu" aria-expanded={open}>
           {open ? <X className="size-6" /> : <Menu className="size-6" />}
-        </button>
+        </Button>
       </div>
       {open && (
         <nav className="container-page flex flex-col gap-1 border-t border-border pb-5 pt-3 lg:hidden">
