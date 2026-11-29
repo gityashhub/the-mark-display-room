@@ -17,27 +17,29 @@ import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/site/Motion";
 import { PageHeader } from "@/components/site/PageHeader";
 import { FinalCta } from "@/components/site/shared";
+import { buildBreadcrumbSchema, buildSeoHead } from "@/lib/seo";
 import certApeda from "@/assets/cert-apeda.jpg";
 import certFssai from "@/assets/cert-fssai.png";
 import certIec from "@/assets/cert-iec.png";
 import certDpiit from "@/assets/cert-dpiit.png";
 
 export const Route = createFileRoute("/certifications")({
-  head: () => ({
-    meta: [
-      { title: "Official Export Certifications & Licenses | NOVASPARK" },
-      {
-        name: "description",
-        content:
-          "View NOVASPARK AGRI EXIM LLP's verified Government of India export credentials: APEDA RCMC, FSSAI Central License, DGFT IEC, and DPIIT Startup India Recognition.",
-      },
-      { property: "og:title", content: "Certifications & Accreditations | NOVASPARK" },
-      {
-        property: "og:description",
-        content: "Verified APEDA, FSSAI Central License, DGFT IEC, and DPIIT Startup India credentials for international agricultural produce buyers.",
-      },
-    ],
-  }),
+  head: () =>
+    buildSeoHead({
+      title: "APEDA, FSSAI, DGFT IEC & DPIIT Startup India Certifications | NOVASPARK",
+      description:
+        "Verify NOVASPARK AGRI EXIM LLP's Government of India export credentials: APEDA RCMC (34344), FSSAI Central License (10726997001138), DGFT IEC (ABAFN3333N), and DPIIT Startup India (DIPP280591).",
+      path: "/certifications",
+      keywords:
+        "APEDA registered exporter India, FSSAI central license fruits vegetables export, DGFT IEC ABAFN3333N, DPIIT Startup India agriculture exporter DIPP280591, verified Indian agri export company",
+      ogTitle: "Official Export Certifications & Accreditations | NOVASPARK AGRI EXIM LLP",
+      ogDescription:
+        "Verified APEDA, FSSAI Central License, DGFT IEC, and DPIIT Startup India credentials for international produce importers.",
+      jsonLd: buildBreadcrumbSchema([
+        { name: "Home", path: "/" },
+        { name: "Certifications", path: "/certifications" },
+      ]),
+    }),
   component: Certifications,
 });
 
@@ -62,7 +64,8 @@ const certificates: CertificateItem[] = [
     id: "apeda",
     shortTitle: "APEDA RCMC",
     title: "Registration-Cum-Membership Certificate (APEDA)",
-    authority: "Agricultural & Processed Food Products Export Development Authority — Govt. of India",
+    authority:
+      "Agricultural & Processed Food Products Export Development Authority — Govt. of India",
     registrationLabel: "Registration Number",
     registrationNumber: "RCMC/APEDA/34344/2026-2027",
     issuedOn: "15/09/2026",
@@ -213,8 +216,13 @@ function Certifications() {
                   <BadgeCheck className="size-5" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-gold-deep">{cert.shortTitle}</p>
-                  <p className="notranslate truncate text-sm font-extrabold text-primary" translate="no">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-gold-deep">
+                    {cert.shortTitle}
+                  </p>
+                  <p
+                    className="notranslate truncate text-sm font-extrabold text-primary"
+                    translate="no"
+                  >
                     {cert.registrationNumber}
                   </p>
                   <p className="text-[11px] text-muted-foreground">{cert.validity}</p>
@@ -250,7 +258,8 @@ function Certifications() {
                     />
                     <div className="absolute inset-x-0 bottom-0 flex items-end justify-center bg-gradient-to-t from-primary/75 via-primary/20 to-transparent p-3 transition-opacity duration-300 md:inset-0 md:p-4 md:opacity-0 md:group-hover:opacity-100">
                       <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[11px] font-extrabold text-primary shadow-lift sm:px-4 sm:py-2 sm:text-xs">
-                        <ZoomIn className="size-3.5 text-gold-deep sm:size-4" /> View Full Certificate
+                        <ZoomIn className="size-3.5 text-gold-deep sm:size-4" /> View Full
+                        Certificate
                       </span>
                     </div>
                   </div>
@@ -268,12 +277,16 @@ function Certifications() {
                   </span>
                 </div>
 
-                <h2 className="mt-4 text-2xl font-extrabold text-primary md:text-3xl">{cert.title}</h2>
+                <h2 className="mt-4 text-2xl font-extrabold text-primary md:text-3xl">
+                  {cert.title}
+                </h2>
                 <p className="mt-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                   {cert.authority}
                 </p>
 
-                <p className="mt-4 text-sm leading-relaxed text-muted-foreground md:text-base">{cert.summary}</p>
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground md:text-base">
+                  {cert.summary}
+                </p>
 
                 {/* Official Registry Metadata Grid */}
                 <div className="mt-6 grid grid-cols-1 gap-3 rounded-2xl border border-border bg-surface/80 p-4 md:grid-cols-3">
@@ -281,25 +294,35 @@ function Certifications() {
                     <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                       {cert.registrationLabel}
                     </p>
-                    <p className="notranslate mt-1 break-words text-sm font-extrabold text-primary" translate="no">
+                    <p
+                      className="notranslate mt-1 break-words text-sm font-extrabold text-primary"
+                      translate="no"
+                    >
                       {cert.registrationNumber}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Issue Date</p>
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                      Issue Date
+                    </p>
                     <p className="notranslate mt-1 text-sm font-bold text-primary" translate="no">
                       {cert.issuedOn}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Status / Validity</p>
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                      Status / Validity
+                    </p>
                     <p className="mt-1 text-sm font-bold text-leaf">{cert.validity}</p>
                   </div>
                 </div>
 
                 <ul className="mt-5 space-y-2">
                   {cert.highlights.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-sm font-medium text-primary">
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-sm font-medium text-primary"
+                    >
                       <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-leaf" />
                       <span>{item}</span>
                     </li>
@@ -307,7 +330,12 @@ function Certifications() {
                 </ul>
 
                 <div className="mt-7 flex flex-wrap items-center gap-3">
-                  <Button type="button" size="default" variant="outline" onClick={() => setPreviewCert(cert)}>
+                  <Button
+                    type="button"
+                    size="default"
+                    variant="outline"
+                    onClick={() => setPreviewCert(cert)}
+                  >
                     <ZoomIn className="size-4" /> Inspect Full Document
                   </Button>
                   <Button asChild size="default" variant="gold" className="btn-sheen">
@@ -370,8 +398,13 @@ function Certifications() {
             <div className="fade-up relative z-10 flex max-h-[90dvh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-lift sm:rounded-3xl">
               <div className="flex items-center justify-between gap-4 border-b border-border bg-surface px-6 py-4">
                 <div className="min-w-0">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-gold-deep">{previewCert.shortTitle}</p>
-                  <h3 id="cert-lightbox-title" className="truncate text-base font-extrabold text-primary sm:text-lg">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-gold-deep">
+                    {previewCert.shortTitle}
+                  </p>
+                  <h3
+                    id="cert-lightbox-title"
+                    className="truncate text-base font-extrabold text-primary sm:text-lg"
+                  >
                     {previewCert.title}
                   </h3>
                 </div>

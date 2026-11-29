@@ -23,22 +23,40 @@ import { contactEnquirySchema, tradeInquirySchema } from "@/lib/inquiry";
 import { sendContactEnquiryEmail } from "@/lib/emailjs";
 import { PRODUCT_OPTIONS } from "@/lib/products";
 import { getWhatsAppUrl, siteConfig } from "@/config/site";
+import { buildBreadcrumbSchema, buildSeoHead, SITE_URL } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
   validateSearch: (s: Record<string, unknown>): { product: string | undefined } => ({
     product:
-      typeof s["product"] === "string" && (PRODUCT_OPTIONS as readonly string[]).includes(s["product"])
+      typeof s["product"] === "string" &&
+      (PRODUCT_OPTIONS as readonly string[]).includes(s["product"])
         ? s["product"]
         : undefined,
   }),
-  head: () => ({
-    meta: [
-      { title: "Request a Quote — Contact NOVASPARK" },
-      { name: "description", content: "Share your fresh-produce requirements with NOVASPARK and start a business conversation." },
-      { property: "og:title", content: "Request a Quote | NOVASPARK" },
-      { property: "og:description", content: "Let's start a business conversation about your fresh-produce needs." },
-    ],
-  }),
+  head: () =>
+    buildSeoHead({
+      title: "Request Export Quote — Contact NOVASPARK AGRI EXIM LLP India",
+      description:
+        "Contact NOVASPARK AGRI EXIM LLP (+91 83203 27722 / WhatsApp) for wholesale pricing and export quotes on Indian raw banana, pomegranate, red onion, and green chilli.",
+      path: "/contact",
+      keywords:
+        "contact Indian produce exporter, request export quote raw banana onion pomegranate chilli India, NOVASPARK AGRI EXIM LLP phone WhatsApp email, wholesale fruits vegetables supplier contact",
+      ogTitle: "Request a Wholesale Export Quote | NOVASPARK AGRI EXIM LLP",
+      ogDescription:
+        "Connect directly with NOVASPARK's trade desk via enquiry form, phone, or WhatsApp for Indian fresh produce exports.",
+      jsonLd: [
+        {
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          name: "Contact NOVASPARK AGRI EXIM LLP",
+          url: `${SITE_URL}/contact`,
+        },
+        buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Contact Us", path: "/contact" },
+        ]),
+      ],
+    }),
   component: Contact,
 });
 
@@ -111,7 +129,10 @@ function Contact() {
     setLoading(true);
     try {
       const saveToSupabase = async () => {
-        if (!import.meta.env["VITE_SUPABASE_URL"] || !import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"]) {
+        if (
+          !import.meta.env["VITE_SUPABASE_URL"] ||
+          !import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"]
+        ) {
           return { error: new Error("Supabase not configured") };
         }
         return supabase.from("trade_inquiries").insert(dbPayload.data);
@@ -167,7 +188,8 @@ function Contact() {
           </h1>
 
           <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">
-            Have a question or looking for a fresh-produce trading partner? Share your contact details and message below, and our team will reach out promptly.
+            Have a question or looking for a fresh-produce trading partner? Share your contact
+            details and message below, and our team will reach out promptly.
           </p>
 
           {/* Direct Contact Details Card */}
@@ -180,7 +202,11 @@ function Contact() {
                     : k === "Email"
                       ? `mailto:${v}`
                       : k === "WhatsApp"
-                        ? (getWhatsAppUrl(product ? `Hello NOVASPARK AGRI EXIM LLP, I would like to enquire about ${product}.` : undefined) ?? undefined)
+                        ? (getWhatsAppUrl(
+                            product
+                              ? `Hello NOVASPARK AGRI EXIM LLP, I would like to enquire about ${product}.`
+                              : undefined,
+                          ) ?? undefined)
                         : undefined;
                 const isExternal = k === "WhatsApp";
                 return (
@@ -193,7 +219,9 @@ function Contact() {
                       <I className="size-4.5" />
                     </span>
                     <div className="min-w-0">
-                      <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">{k}</p>
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                        {k}
+                      </p>
                       {href ? (
                         <a
                           href={href}
@@ -205,7 +233,9 @@ function Contact() {
                           {v}
                         </a>
                       ) : (
-                        <p className="mt-0.5 text-sm font-semibold leading-relaxed text-primary">{v}</p>
+                        <p className="mt-0.5 text-sm font-semibold leading-relaxed text-primary">
+                          {v}
+                        </p>
                       )}
                     </div>
                   </li>
@@ -238,7 +268,8 @@ function Contact() {
                 Thank you — your enquiry has been received.
               </h2>
               <p className="mx-auto mt-3 max-w-md text-muted-foreground">
-                The NOVASPARK AGRI EXIM LLP team will review your message and get back to you shortly.
+                The NOVASPARK AGRI EXIM LLP team will review your message and get back to you
+                shortly.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <Button variant="default" onClick={() => setDone(false)}>
@@ -255,10 +286,19 @@ function Contact() {
               noValidate
               className="space-y-6 rounded-2xl border border-border bg-card p-5 shadow-lift sm:rounded-3xl sm:p-7 md:p-10"
             >
-              <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                className="hidden"
+                aria-hidden
+              />
 
               <div className="border-b border-border/70 pb-4">
-                <h2 className="text-xl font-extrabold text-primary md:text-2xl">Send Us an Enquiry</h2>
+                <h2 className="text-xl font-extrabold text-primary md:text-2xl">
+                  Send Us an Enquiry
+                </h2>
                 <p className="mt-1 text-sm text-muted-foreground">
                   Fill in your name, email, phone number, and message — we will respond promptly.
                 </p>
@@ -266,10 +306,21 @@ function Contact() {
 
               <div className="grid gap-5 sm:grid-cols-2">
                 <Field id="full_name" label="Name" required error={errors["full_name"]}>
-                  <Input id="full_name" name="full_name" placeholder="Your full name" autoComplete="name" />
+                  <Input
+                    id="full_name"
+                    name="full_name"
+                    placeholder="Your full name"
+                    autoComplete="name"
+                  />
                 </Field>
                 <Field id="email" label="Email" required error={errors["email"]}>
-                  <Input id="email" name="email" type="email" placeholder="you@company.com" autoComplete="email" />
+                  <Input
+                    id="email"
+                    name="email"
+                    type="email"
+                    placeholder="you@company.com"
+                    autoComplete="email"
+                  />
                 </Field>
               </div>
 
@@ -301,7 +352,13 @@ function Contact() {
                 <p className="text-xs text-muted-foreground">
                   Your details are handled confidentially by the NOVASPARK trade desk.
                 </p>
-                <Button type="submit" size="lg" variant="gold" disabled={loading} className="btn-sheen w-full sm:w-auto">
+                <Button
+                  type="submit"
+                  size="lg"
+                  variant="gold"
+                  disabled={loading}
+                  className="btn-sheen w-full sm:w-auto"
+                >
                   {loading ? (
                     <span className="inline-flex items-center gap-2">
                       <Loader2 className="animate-spin" /> <span>Sending…</span>

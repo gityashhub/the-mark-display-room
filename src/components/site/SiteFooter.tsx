@@ -1,5 +1,15 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, CheckCircle2, Globe2, Mail, MapPin, MessageCircle, PackageCheck, Phone, ShieldCheck } from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Globe2,
+  Mail,
+  MapPin,
+  MessageCircle,
+  PackageCheck,
+  Phone,
+  ShieldCheck,
+} from "lucide-react";
 import logoMark from "@/assets/novaspark-mark.png";
 import { Button } from "@/components/ui/button";
 import { getWhatsAppUrl, siteConfig } from "@/config/site";
@@ -21,7 +31,10 @@ export function SiteFooter() {
       <div className="container-page grid grid-cols-1 gap-10 py-12 sm:grid-cols-2 sm:py-16 lg:grid-cols-12">
         {/* Brand column */}
         <div className="sm:col-span-2 lg:col-span-5">
-          <Link to="/" className="group inline-flex items-center gap-3.5 rounded-2xl transition-transform duration-300 hover:scale-[1.01]">
+          <Link
+            to="/"
+            className="group inline-flex items-center gap-3.5 rounded-2xl transition-transform duration-300 hover:scale-[1.01]"
+          >
             <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-white p-1.5 shadow-soft sm:size-16 sm:p-2">
               <img src={logoMark} alt="NOVASPARK emblem" className="h-full w-full object-contain" />
             </span>
@@ -66,16 +79,24 @@ export function SiteFooter() {
               { to: "/about" as const, label: "About Us" },
               { to: "/products" as const, label: "Our Products" },
               { to: "/gallery" as const, label: "Products Gallery" },
+              { to: "/guides" as const, label: "Export Guides" },
               { to: "/certifications" as const, label: "Certifications" },
             ].map((item) => (
               <li key={item.to}>
-                <Link to={item.to} className="inline-flex items-center gap-1.5 transition-colors hover:text-gold">
+                <Link
+                  to={item.to}
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-gold"
+                >
                   <span>{item.label}</span>
                 </Link>
               </li>
             ))}
             <li>
-              <Link to="/contact" search={{ product: undefined }} className="inline-flex items-center gap-1.5 transition-colors hover:text-gold">
+              <Link
+                to="/contact"
+                search={{ product: undefined }}
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-gold"
+              >
                 <span>Contact Us</span>
               </Link>
             </li>
@@ -88,14 +109,22 @@ export function SiteFooter() {
           <ul className="mt-4 space-y-2.5 text-sm text-primary-foreground/80">
             {products.map((p) => (
               <li key={p.name}>
-                <Link to="/contact" search={{ product: p.name }} className="inline-flex items-center gap-1.5 transition-colors hover:text-gold">
+                <Link
+                  to="/contact"
+                  search={{ product: p.name }}
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-gold"
+                >
                   <span className="size-1.5 rounded-full bg-emerald-400" />
                   <span>{p.plural}</span>
                 </Link>
               </li>
             ))}
             <li>
-              <Link to="/contact" search={{ product: "Multiple Products" }} className="inline-flex items-center gap-1.5 transition-colors hover:text-gold">
+              <Link
+                to="/contact"
+                search={{ product: "Multiple Products" }}
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-gold"
+              >
                 <span className="size-1.5 rounded-full bg-gold" />
                 <span>Mixed Orders</span>
               </Link>
@@ -105,7 +134,9 @@ export function SiteFooter() {
 
         {/* Direct Contact & Trade Assurance */}
         <div className="sm:col-span-2 lg:col-span-3">
-          <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-gold">Contact &amp; Office</h3>
+          <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-gold">
+            Contact &amp; Office
+          </h3>
           <ul className="mt-4 space-y-3 text-sm text-primary-foreground/85">
             {c.phone && (
               <li>
@@ -174,7 +205,8 @@ export function SiteFooter() {
               <span>Sea reefer &amp; air freight ready</span>
             </li>
           </ul>
-          {details.filter(([k]) => !["Address", "Email", "Phone", "WhatsApp"].includes(String(k))).length > 0 && (
+          {details.filter(([k]) => !["Address", "Email", "Phone", "WhatsApp"].includes(String(k)))
+            .length > 0 && (
             <ul className="mt-3 space-y-1 text-xs text-primary-foreground/75">
               {details
                 .filter(([k]) => !["Address", "Email", "Phone", "WhatsApp"].includes(String(k)))
@@ -190,7 +222,9 @@ export function SiteFooter() {
 
       <div className="border-t border-primary-foreground/15 bg-black/15">
         <div className="container-page flex flex-col items-center justify-between gap-2 py-5 text-xs text-primary-foreground/70 sm:flex-row">
-          <p>© {new Date().getFullYear()} {siteConfig.legalName}. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} {siteConfig.legalName}. All rights reserved.
+          </p>
           <p>Fresh Produce Trading • Worldwide Wholesale &amp; Commercial Export</p>
         </div>
       </div>

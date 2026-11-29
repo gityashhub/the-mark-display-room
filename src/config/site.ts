@@ -2,11 +2,13 @@
 export const siteConfig = {
   name: "NOVASPARK",
   legalName: "NOVASPARK AGRI EXIM LLP",
+  url: "https://novasparkagriexim.com",
   tagline: "Fresh Produce. Global Connections.",
   description:
-    "NOVASPARK focuses on fresh-produce trading, connecting agricultural products with commercial buyers and markets around the world.",
+    "NOVASPARK AGRI EXIM LLP is an APEDA-registered Indian fresh produce exporter and wholesale supplier of raw green banana, pomegranate, red onion, and green chilli across India and global markets.",
   contact: {
-    address: "160, Bhakti Nagar, W 630, ORI - 393145, Amletha, Nandod, Narmada (Gujarat) India" as string | null,
+    address: "160, Bhakti Nagar, W 630, ORI - 393145, Amletha, Nandod, Narmada (Gujarat) India" as
+      string | null,
     email: "novasparkagriexim@gmail.com" as string | null,
     phone: "+91 83203 27722" as string | null,
     whatsapp: "+91 83203 27722" as string | null,

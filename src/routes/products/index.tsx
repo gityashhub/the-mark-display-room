@@ -5,19 +5,47 @@ import { Reveal } from "@/components/site/Motion";
 import { PageHeader } from "@/components/site/PageHeader";
 import { FinalCta } from "@/components/site/shared";
 import { products } from "@/lib/products";
+import { buildBreadcrumbSchema, buildSeoHead, SITE_URL } from "@/lib/seo";
 
-export const Route = createFileRoute("/products")({
-  head: () => ({
-    meta: [
-      { title: "Our Products — Raw Banana, Pomegranate, Onion, Chilli | NOVASPARK" },
-      {
-        name: "description",
-        content: "Explore NOVASPARK's range of fresh fruits and vegetables for wholesale and international trade.",
-      },
-      { property: "og:title", content: "Our Products | NOVASPARK" },
-      { property: "og:description", content: "Fresh raw green bananas, pomegranates, onions and chillies for international buyers." },
-    ],
-  }),
+const productsCatalogueSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "NOVASPARK Fresh Indian Produce Export Catalogue",
+  url: `${SITE_URL}/products`,
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: products.length,
+    itemListElement: products.map((p, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: `Fresh Indian ${p.name}`,
+      description: p.overview,
+      url: `${SITE_URL}/products/${p.slug}`,
+    })),
+  },
+};
+
+export const Route = createFileRoute("/products/")({
+  head: () =>
+    buildSeoHead({
+      title:
+        "Fresh Produce Catalogue — Raw Banana, Pomegranate, Onion & Chilli Exporter India | NOVASPARK",
+      description:
+        "Wholesale Indian exporter of unripe Raw Green Banana (Grand Nain), Bhagwa Pomegranate, Red Onion (Nashik & Gujarat), and Fresh Green Chilli for domestic and global markets.",
+      path: "/products",
+      keywords:
+        "raw banana exporter India, green banana supplier wholesale, Bhagwa pomegranate exporter India, red onion wholesale supplier Nashik Mahuva Gujarat Mumbai, green chilli G4 exporter India, fresh agricultural produce catalogue NOVASPARK",
+      ogTitle: "Our Fresh Produce Export Range | NOVASPARK AGRI EXIM LLP",
+      ogDescription:
+        "Sourced across India: Wholesale Raw Banana, Pomegranate, Red Onion, and Fresh Chilli for commercial buyers & global importers.",
+      jsonLd: [
+        productsCatalogueSchema,
+        buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Products", path: "/products" },
+        ]),
+      ],
+    }),
   component: Products,
 });
 
@@ -68,27 +96,49 @@ function Products() {
             >
               {/* Product Photo */}
               <div className={`lg:col-span-6 ${i % 2 ? "lg:order-2" : ""}`}>
-                <div className="group overflow-hidden rounded-2xl border border-border bg-muted">
+                <Link
+                  to="/products/$slug"
+                  params={{ slug: p.slug }}
+                  className="group block overflow-hidden rounded-2xl border border-border bg-muted"
+                >
                   <img
                     src={p.image}
                     alt={p.alt}
                     loading="lazy"
+                    decoding="async"
                     className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                </div>
+                </Link>
               </div>
 
               {/* Name & Brief Description */}
               <div className="lg:col-span-6">
                 <p className="eyebrow">Product 0{i + 1}</p>
-                <h2 className="mt-3 text-3xl font-extrabold text-primary md:text-4xl">{p.name}</h2>
-                <p className="mt-4 text-base font-semibold leading-relaxed text-foreground md:text-lg">{p.short}</p>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">{p.overview}</p>
+                <h2 className="mt-3 text-3xl font-extrabold text-primary md:text-4xl">
+                  <Link
+                    to="/products/$slug"
+                    params={{ slug: p.slug }}
+                    className="transition-colors hover:text-gold-deep"
+                  >
+                    {p.name}
+                  </Link>
+                </h2>
+                <p className="mt-4 text-base font-semibold leading-relaxed text-foreground md:text-lg">
+                  {p.short}
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
+                  {p.overview}
+                </p>
 
                 <div className="mt-8 flex flex-wrap items-center gap-3">
                   <Button asChild size="lg" className="btn-sheen">
                     <Link to="/contact" search={{ product: p.name }}>
                       Request a Quote <ArrowRight className="size-4" />
+                    </Link>
+                  </Button>
+                  <Button asChild size="lg" variant="outline">
+                    <Link to="/products/$slug" params={{ slug: p.slug }}>
+                      Export Details
                     </Link>
                   </Button>
                 </div>

@@ -86,11 +86,28 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "NOVASPARK — Fresh Produce. Global Connections." },
-      { name: "description", content: "NOVASPARK trades fresh raw green bananas, pomegranates, onions and chillies with international buyers." },
-      { name: "author", content: "NOVASPARK" },
-      { property: "og:title", content: "NOVASPARK — Fresh Produce Trading" },
-      { property: "og:description", content: "Fresh produce trading for importers, wholesalers and distributors worldwide." },
+      {
+        name: "robots",
+        content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      },
+      { name: "theme-color", content: "#0f2342" },
+      { title: "NOVASPARK AGRI EXIM LLP — Indian Fresh Produce Exporter" },
+      {
+        name: "description",
+        content:
+          "APEDA-registered Indian exporter and wholesale supplier of fresh raw green bananas, Bhagwa pomegranates, red onions, and chillies.",
+      },
+      { name: "author", content: "NOVASPARK AGRI EXIM LLP" },
+      { property: "og:site_name", content: "NOVASPARK AGRI EXIM LLP" },
+      {
+        property: "og:title",
+        content: "NOVASPARK AGRI EXIM LLP — Fresh Produce Export from India",
+      },
+      {
+        property: "og:description",
+        content:
+          "Fresh raw banana, pomegranate, onion, and chilli wholesale export across India and global markets.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -100,6 +117,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "manifest", href: "/site.webmanifest" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

@@ -1,25 +1,52 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Briefcase, CheckCircle2, Compass, Eye, Handshake, Leaf, Mail, MapPin, Phone, ShieldCheck, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  Briefcase,
+  CheckCircle2,
+  Compass,
+  Eye,
+  Handshake,
+  Leaf,
+  Mail,
+  MapPin,
+  Phone,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/site/Motion";
 import { PageHeader } from "@/components/site/PageHeader";
 import { FinalCta } from "@/components/site/shared";
 import { siteConfig } from "@/config/site";
+import { buildBreadcrumbSchema, buildSeoHead, SITE_URL } from "@/lib/seo";
 import hero from "@/assets/hero-produce.jpg";
 import onion from "@/assets/onion.jpg";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About NOVASPARK — Fresh Produce Trading Company" },
-      {
-        name: "description",
-        content: "NOVASPARK is a fresh-produce trading business connecting quality fruits and vegetables with commercial buyers.",
-      },
-      { property: "og:title", content: "About NOVASPARK" },
-      { property: "og:description", content: "Focused on Fresh Produce. Driven by Global Connections." },
-    ],
-  }),
+  head: () =>
+    buildSeoHead({
+      title: "About NOVASPARK AGRI EXIM LLP — Fresh Produce Exporter in India",
+      description:
+        "Learn about NOVASPARK AGRI EXIM LLP, an APEDA-registered agricultural merchant exporter sourcing fresh fruits and vegetables across India for wholesale and global trade.",
+      path: "/about",
+      keywords:
+        "NOVASPARK AGRI EXIM LLP, agricultural exporter India, fresh fruit vegetable merchant exporter Gujarat Maharashtra India, pan-India farm sourcing export company, wholesale produce trader",
+      ogTitle: "About NOVASPARK AGRI EXIM LLP — Driven by Global Connections",
+      ogDescription:
+        "Indian agricultural export partner connecting farm-gate harvests across India with commercial buyers worldwide.",
+      jsonLd: [
+        {
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          name: "About NOVASPARK AGRI EXIM LLP",
+          url: `${SITE_URL}/about`,
+        },
+        buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "About Us", path: "/about" },
+        ]),
+      ],
+    }),
   component: About,
 });
 
@@ -76,14 +103,19 @@ function About() {
               Your Dependable Partner in International Produce Trade
             </h2>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground md:text-lg">
-              NOVASPARK AGRI EXIM LLP is a fresh-produce trading enterprise focused on bridging quality agricultural harvests with commercial demand across international markets.
+              NOVASPARK AGRI EXIM LLP is a fresh-produce trading enterprise focused on bridging
+              quality agricultural harvests with commercial demand across international markets.
             </p>
             <p className="mt-4 leading-relaxed text-muted-foreground">
-              Every successful trade relationship rests on trust, responsiveness, and specification accuracy. We prioritize clear communication from day one so importers, distributors, and wholesale buyers can source with confidence.
+              Every successful trade relationship rests on trust, responsiveness, and specification
+              accuracy. We prioritize clear communication from day one so importers, distributors,
+              and wholesale buyers can source with confidence.
             </p>
             {siteConfig.contact.address && (
               <div className="mt-6 rounded-2xl border border-border bg-surface p-4 text-xs">
-                <p className="font-bold uppercase tracking-wider text-gold-deep">Registered Office</p>
+                <p className="font-bold uppercase tracking-wider text-gold-deep">
+                  Registered Office
+                </p>
                 <p className="mt-1 flex items-start gap-2 font-medium text-primary">
                   <MapPin className="mt-0.5 size-3.5 shrink-0 text-gold-deep" />
                   <span>{siteConfig.contact.address}</span>
@@ -132,8 +164,12 @@ function About() {
               className="aspect-[4/3] w-full rounded-3xl border border-border object-cover shadow-lift"
             />
             <div className="absolute -bottom-5 left-3 right-3 rounded-2xl border border-gold/40 bg-primary px-4 py-3 text-primary-foreground shadow-lift sm:left-auto sm:right-5 sm:px-5 sm:py-3.5">
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-gold">Trade Identity</p>
-              <p className="mt-0.5 text-xs font-extrabold sm:text-sm">Excellence in Export • Trust Across Borders</p>
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-gold">
+                Trade Identity
+              </p>
+              <p className="mt-0.5 text-xs font-extrabold sm:text-sm">
+                Excellence in Export • Trust Across Borders
+              </p>
             </div>
           </div>
         </Reveal>
@@ -144,12 +180,16 @@ function About() {
         <div className="container-page grid gap-6 py-14 sm:py-20 md:grid-cols-2">
           <Reveal delay={0}>
             <div className="relative h-full overflow-hidden rounded-3xl bg-primary p-7 text-primary-foreground shadow-lift sm:p-10">
-              <div className="pointer-events-none absolute -right-14 -top-14 size-44 rounded-full bg-gold/15 blur-2xl" aria-hidden />
+              <div
+                className="pointer-events-none absolute -right-14 -top-14 size-44 rounded-full bg-gold/15 blur-2xl"
+                aria-hidden
+              />
               <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.16em] text-gold">
                 <Compass className="size-3.5" /> Our Vision
               </span>
               <p className="mt-6 text-xl font-bold leading-snug sm:text-2xl md:text-3xl">
-                To build meaningful, enduring connections between agricultural produce suppliers and buyers across global markets.
+                To build meaningful, enduring connections between agricultural produce suppliers and
+                buyers across global markets.
               </p>
             </div>
           </Reveal>
@@ -160,7 +200,8 @@ function About() {
                 <Sparkles className="size-3.5" /> Our Mission
               </span>
               <p className="mt-6 text-xl font-bold leading-snug text-primary sm:text-2xl md:text-3xl">
-                To make fresh-produce trading clearer and more dependable through disciplined coordination, transparent communication, and buyer-focused partnerships.
+                To make fresh-produce trading clearer and more dependable through disciplined
+                coordination, transparent communication, and buyer-focused partnerships.
               </p>
             </div>
           </Reveal>
@@ -172,9 +213,12 @@ function About() {
         <Reveal>
           <div className="max-w-2xl">
             <p className="eyebrow">Guiding Principles</p>
-            <h2 className="mt-3 text-3xl font-extrabold text-primary md:text-4xl">Our Core Values</h2>
+            <h2 className="mt-3 text-3xl font-extrabold text-primary md:text-4xl">
+              Our Core Values
+            </h2>
             <p className="mt-3 text-muted-foreground">
-              Five practical commitments that shape every conversation, quote, and shipment we coordinate.
+              Five practical commitments that shape every conversation, quote, and shipment we
+              coordinate.
             </p>
           </div>
         </Reveal>
@@ -187,7 +231,9 @@ function About() {
               className={idx === values.length - 1 ? "sm:col-span-2 md:col-span-1" : ""}
             >
               <div className="group h-full rounded-2xl border border-border bg-card p-6 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/60 hover:shadow-lift">
-                <span className={`grid size-11 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110 ${tone}`}>
+                <span
+                  className={`grid size-11 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110 ${tone}`}
+                >
                   <I className="size-5" strokeWidth={1.8} />
                 </span>
                 <h3 className="mt-5 text-base font-extrabold text-primary">{t}</h3>
@@ -213,9 +259,13 @@ function About() {
           <Reveal variant="slide-right">
             <div>
               <p className="eyebrow">Our Business Approach</p>
-              <h2 className="mt-3 text-3xl font-extrabold text-primary">Buyer Requirements Come First</h2>
+              <h2 className="mt-3 text-3xl font-extrabold text-primary">
+                Buyer Requirements Come First
+              </h2>
               <p className="mt-4 leading-relaxed text-muted-foreground">
-                Every enquiry begins with careful listening — understanding your desired produce line, grade expectations, packaging style, volume, and destination port. From there, we align availability and coordinate every agreed milestone openly.
+                Every enquiry begins with careful listening — understanding your desired produce
+                line, grade expectations, packaging style, volume, and destination port. From there,
+                we align availability and coordinate every agreed milestone openly.
               </p>
               <ul className="mt-6 space-y-3">
                 {[
@@ -223,7 +273,10 @@ function About() {
                   "Packaging adapted to retail shelf or wholesale bulk distribution",
                   "Responsive updates from quote review through shipment planning",
                 ].map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm font-semibold text-primary">
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-sm font-semibold text-primary"
+                  >
                     <Leaf className="mt-0.5 size-4 shrink-0 text-leaf" />
                     <span>{item}</span>
                   </li>

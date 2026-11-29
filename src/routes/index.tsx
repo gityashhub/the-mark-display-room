@@ -14,30 +14,69 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { AnimatedCounter, Reveal } from "@/components/site/Motion";
 import { ProductCard } from "@/components/site/ProductCard";
 import { FinalCta, steps } from "@/components/site/shared";
 import { siteConfig } from "@/config/site";
 import { products } from "@/lib/products";
+import { buildOrganizationSchema, buildSeoHead, buildWebSiteSchema } from "@/lib/seo";
 import hero from "@/assets/hero-produce.jpg";
 import logistics from "@/assets/logistics.jpg";
 import pomegranate from "@/assets/pomegranate.jpg";
 
+const faqs = [
+  {
+    q: "What order volumes and quantities can buyers enquire for?",
+    a: "We work with commercial importers, wholesalers, and distributors across India and overseas for air cargo pallets and full container loads (FCL). Share your target volume and unit on our enquiry form and we will align sourcing options.",
+  },
+  {
+    q: "Can packaging, weights, and labelling be customized?",
+    a: "Yes. Carton types, ventilated liners, mesh or jute bags, weight denominations, and buyer labelling preferences are discussed and finalized to suit your destination market.",
+  },
+  {
+    q: "How are produce grades, sizing, and quality expectations verified?",
+    a: "Before any order moves forward, we align clearly on variety, grade, size/count calibration, harvest maturity or curing state, and handling conditions so expectations remain transparent.",
+  },
+  {
+    q: "Which shipping modes and Indian export ports do you coordinate?",
+    a: "Depending on crop shelf life, volume, and destination urgency, we source from premier agricultural regions across India and coordinate reefer sea freight, ventilated dry containers, or temperature-controlled air cargo via major ports including Mundra and Nhava Sheva (Mumbai).",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
+
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "NOVASPARK — Fresh Produce Trading for Global Markets" },
-      {
-        name: "description",
-        content:
-          "NOVASPARK connects fresh raw green bananas, pomegranates, onions and chillies with importers, wholesalers and distributors worldwide.",
-      },
-      { property: "og:title", content: "NOVASPARK — Connecting Freshness With Markets Around The World" },
-      { property: "og:description", content: "Your partner in fresh produce trading for international buyers." },
-    ],
-  }),
+  head: () =>
+    buildSeoHead({
+      title: "NOVASPARK AGRI EXIM LLP — Indian Fresh Produce Exporter & Wholesale Supplier",
+      description:
+        "APEDA-registered and FSSAI-licensed Indian exporter of fresh raw green banana, Bhagwa pomegranate, red onion, and green chilli. Pan-India sourcing & worldwide wholesale supply.",
+      path: "/",
+      keywords:
+        "fresh produce exporter India, raw banana exporter India, green banana supplier India, red onion exporter India, pomegranate exporter India, green chilli exporter India, APEDA registered exporter Gujarat Mumbai Delhi Chennai Bengaluru Ahmedabad, NOVASPARK AGRI EXIM LLP, wholesale fruits vegetables supplier India",
+      ogTitle: "NOVASPARK AGRI EXIM LLP — Reliable Global Supply of Fresh Indian Produce",
+      ogDescription:
+        "Wholesale export & pan-India supply of Raw Banana, Pomegranate, Onion, and Chilli backed by APEDA, FSSAI, DGFT IEC & DPIIT credentials.",
+      jsonLd: [buildOrganizationSchema(), buildWebSiteSchema(), faqSchema],
+    }),
   component: Home,
 });
 
@@ -68,25 +107,6 @@ const why = [
   },
 ];
 
-const faqs = [
-  {
-    q: "What order volumes and quantities can buyers enquire for?",
-    a: "We work with commercial importers, wholesalers, and distributors across air cargo pallets and full container loads (FCL). Share your target volume and unit on our enquiry form and we will align sourcing options.",
-  },
-  {
-    q: "Can packaging, weights, and labelling be customized?",
-    a: "Yes. Carton types, ventilated liners, mesh or jute bags, weight denominations, and buyer labelling preferences are discussed and finalized to suit your destination market.",
-  },
-  {
-    q: "How are produce grades, sizing, and quality expectations verified?",
-    a: "Before any order moves forward, we align clearly on variety, grade, size/count calibration, harvest maturity or curing state, and handling conditions so expectations remain transparent.",
-  },
-  {
-    q: "Which shipping modes do you coordinate?",
-    a: "Depending on crop shelf life, volume, and destination urgency, we coordinate reefer sea freight containers, ventilated dry containers, or temperature-controlled air cargo.",
-  },
-];
-
 function Home() {
   return (
     <div className="animate-page-enter">
@@ -108,19 +128,30 @@ function Home() {
 
             <p className="mt-4 max-w-xl text-base font-medium leading-relaxed text-foreground/85 lg:text-[1.06rem]">
               We export wholesale{" "}
-              <span className="font-semibold text-primary">Raw Banana, Pomegranate, Onion, and Chilli</span> from India to
-              commercial importers and distributors worldwide—backed by transparent sourcing and verified statutory trade
-              compliance.
+              <span className="font-semibold text-primary">
+                Raw Banana, Pomegranate, Onion, and Chilli
+              </span>{" "}
+              sourced across India&apos;s prime agricultural belts for domestic wholesalers and
+              global importers—backed by verified statutory trade compliance.
             </p>
 
             {/* Primary Actions */}
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <Button asChild size="lg" className="h-11 w-full rounded-lg bg-primary px-6 font-bold shadow-sm hover:bg-primary/92 sm:w-auto">
+              <Button
+                asChild
+                size="lg"
+                className="h-11 w-full rounded-lg bg-primary px-6 font-bold shadow-sm hover:bg-primary/92 sm:w-auto"
+              >
                 <Link to="/contact" search={{ product: undefined }}>
                   Request Export Quote <ArrowRight className="size-4" />
                 </Link>
               </Button>
-              <Button asChild size="lg" variant="outline" className="h-11 w-full rounded-lg border-primary/25 bg-white px-6 font-bold text-primary hover:border-primary/50 hover:bg-surface sm:w-auto">
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="h-11 w-full rounded-lg border-primary/25 bg-white px-6 font-bold text-primary hover:border-primary/50 hover:bg-surface sm:w-auto"
+              >
                 <Link to="/products">View Produce Catalogue</Link>
               </Button>
               {siteConfig.contact.phone && (
@@ -138,20 +169,36 @@ function Home() {
             {/* Grounded Corporate Credential Strip */}
             <div className="mt-7 grid grid-cols-1 divide-y divide-primary/15 border-t border-primary/15 pt-5 sm:grid-cols-3 sm:gap-4 sm:divide-x sm:divide-y-0">
               <div className="pb-3 sm:pb-0">
-                <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-gold-deep">APEDA Registered</p>
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-gold-deep">
+                  APEDA Registered
+                </p>
                 <p className="mt-1 text-[15px] font-extrabold text-primary">Merchant Exporter</p>
-                <p className="mt-0.5 text-xs font-semibold text-foreground">Fruits &amp; Vegetables</p>
+                <p className="mt-0.5 text-xs font-semibold text-foreground">
+                  Fruits &amp; Vegetables
+                </p>
               </div>
               <div className="py-3 sm:py-0 sm:pl-4">
-                <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-gold-deep">FSSAI Central</p>
-                <p className="notranslate mt-1 text-[15px] font-extrabold text-primary" translate="no">
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-gold-deep">
+                  FSSAI Central
+                </p>
+                <p
+                  className="notranslate mt-1 text-[15px] font-extrabold text-primary"
+                  translate="no"
+                >
                   Lic. 10726997001138
                 </p>
-                <p className="mt-0.5 text-xs font-semibold text-foreground">Export &amp; Wholesale</p>
+                <p className="mt-0.5 text-xs font-semibold text-foreground">
+                  Export &amp; Wholesale
+                </p>
               </div>
               <div className="pt-3 sm:pt-0 sm:pl-4">
-                <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-gold-deep">DGFT IEC Code</p>
-                <p className="notranslate mt-1 text-[15px] font-extrabold text-primary" translate="no">
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-gold-deep">
+                  DGFT IEC Code
+                </p>
+                <p
+                  className="notranslate mt-1 text-[15px] font-extrabold text-primary"
+                  translate="no"
+                >
                   ABAFN3333N
                 </p>
                 <p className="mt-0.5 text-xs font-semibold text-foreground">Ministry of Commerce</p>
@@ -165,22 +212,34 @@ function Home() {
               <div className="overflow-hidden rounded-xl bg-muted">
                 <img
                   src={hero}
-                  alt="Fresh raw green bananas, pomegranates, onions and chillies for export"
+                  alt="Fresh Indian raw green bananas, red pomegranates, onions and green chillies for wholesale export"
+                  fetchPriority="high"
+                  decoding="async"
                   className="aspect-[16/10] max-h-[360px] w-full object-cover transition-transform duration-700 hover:scale-[1.02] xl:max-h-[395px]"
                 />
               </div>
               <div className="mt-2 grid grid-cols-1 gap-2.5 divide-y divide-primary-foreground/15 rounded-xl bg-primary px-4 py-3 text-primary-foreground sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-y-0">
                 <div className="pb-2 sm:pb-0 sm:pr-3">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-gold">Core Produce</p>
-                  <p className="mt-0.5 text-xs font-bold leading-snug">Raw Banana · Pomegranate · Onion · Chilli</p>
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-gold">
+                    Core Produce
+                  </p>
+                  <p className="mt-0.5 text-xs font-bold leading-snug">
+                    Raw Banana · Pomegranate · Onion · Chilli
+                  </p>
                 </div>
                 <div className="pt-2 sm:px-3 sm:pt-0">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-gold">Origin Hub</p>
-                  <p className="mt-0.5 text-xs font-bold leading-snug">Gujarat, India</p>
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-gold">
+                    Sourcing Reach
+                  </p>
+                  <p className="mt-0.5 text-xs font-bold leading-snug">Pan-India Origin Belts</p>
                 </div>
                 <div className="pt-2 sm:pl-3 sm:pt-0">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-gold">Trade Channels</p>
-                  <p className="mt-0.5 text-xs font-bold leading-snug">Sea Reefer &amp; Air Freight</p>
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-gold">
+                    Trade Channels
+                  </p>
+                  <p className="mt-0.5 text-xs font-bold leading-snug">
+                    Sea Reefer &amp; Air Freight
+                  </p>
                 </div>
               </div>
             </div>
@@ -191,28 +250,56 @@ function Home() {
       {/* Static Institutional Accreditation Bar */}
       <div className="border-b border-primary/20 bg-primary text-primary-foreground">
         <div className="container-page grid grid-cols-1 gap-2.5 py-3.5 text-xs font-semibold sm:grid-cols-2 sm:gap-3 lg:flex lg:flex-wrap lg:items-center lg:justify-between lg:gap-x-6 lg:gap-y-2 lg:py-3">
-          <Link to="/certifications" hash="apeda" className="inline-flex items-center gap-2 transition-colors hover:text-gold">
+          <Link
+            to="/certifications"
+            hash="apeda"
+            className="inline-flex items-center gap-2 transition-colors hover:text-gold"
+          >
             <BadgeCheck className="size-4 text-gold" />
             <span>
-              APEDA RCMC: <span className="notranslate font-bold" translate="no">RCMC/APEDA/34344/2026-2027</span>
+              APEDA RCMC:{" "}
+              <span className="notranslate font-bold" translate="no">
+                RCMC/APEDA/34344/2026-2027
+              </span>
             </span>
           </Link>
-          <Link to="/certifications" hash="fssai" className="inline-flex items-center gap-2 transition-colors hover:text-gold">
+          <Link
+            to="/certifications"
+            hash="fssai"
+            className="inline-flex items-center gap-2 transition-colors hover:text-gold"
+          >
             <ShieldCheck className="size-4 text-emerald-400" />
             <span>
-              FSSAI Central: <span className="notranslate font-bold" translate="no">10726997001138</span>
+              FSSAI Central:{" "}
+              <span className="notranslate font-bold" translate="no">
+                10726997001138
+              </span>
             </span>
           </Link>
-          <Link to="/certifications" hash="iec" className="inline-flex items-center gap-2 transition-colors hover:text-gold">
+          <Link
+            to="/certifications"
+            hash="iec"
+            className="inline-flex items-center gap-2 transition-colors hover:text-gold"
+          >
             <Globe2 className="size-4 text-sky-300" />
             <span>
-              DGFT IEC: <span className="notranslate font-bold" translate="no">ABAFN3333N</span>
+              DGFT IEC:{" "}
+              <span className="notranslate font-bold" translate="no">
+                ABAFN3333N
+              </span>
             </span>
           </Link>
-          <Link to="/certifications" hash="dpiit" className="inline-flex items-center gap-2 transition-colors hover:text-gold">
+          <Link
+            to="/certifications"
+            hash="dpiit"
+            className="inline-flex items-center gap-2 transition-colors hover:text-gold"
+          >
             <BadgeCheck className="size-4 text-amber-300" />
             <span>
-              DPIIT Startup India: <span className="notranslate font-bold" translate="no">DIPP280591</span>
+              DPIIT Startup India:{" "}
+              <span className="notranslate font-bold" translate="no">
+                DIPP280591
+              </span>
             </span>
           </Link>
         </div>
@@ -228,10 +315,15 @@ function Home() {
                 Fresh Produce Crafted for Global Demand
               </h2>
               <p className="mt-4 text-base text-muted-foreground md:text-lg">
-                Explore our core agricultural produce lines curated for wholesalers, supermarkets, and commercial importers worldwide.
+                Explore our core agricultural produce lines curated for wholesalers, supermarkets,
+                and commercial importers worldwide.
               </p>
             </div>
-            <Button asChild variant="outline" className="w-fit shrink-0 border-primary/25 font-bold text-primary hover:border-gold">
+            <Button
+              asChild
+              variant="outline"
+              className="w-fit shrink-0 border-primary/25 font-bold text-primary hover:border-gold"
+            >
               <Link to="/products">
                 Explore All Products <ArrowRight className="size-4" />
               </Link>
@@ -255,8 +347,12 @@ function Home() {
                 <PackageCheck className="size-5" />
               </span>
               <div>
-                <p className="text-sm font-bold text-primary">Sourcing multiple produce lines in one shipment?</p>
-                <p className="text-xs text-muted-foreground">Discuss consolidated or multi-product commercial enquiries with our trade team.</p>
+                <p className="text-sm font-bold text-primary">
+                  Sourcing multiple produce lines in one shipment?
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  Discuss consolidated or multi-product commercial enquiries with our trade team.
+                </p>
               </div>
             </div>
             <Button asChild size="sm" variant="default" className="shrink-0">
@@ -328,10 +424,15 @@ function Home() {
                       </span>
                       <ArrowRight className="size-4 text-muted-foreground transition-transform duration-300 group-hover:translate-x-1 group-hover:text-gold-deep" />
                     </div>
-                    <p className="notranslate mt-4 text-base font-extrabold text-primary" translate="no">
+                    <p
+                      className="notranslate mt-4 text-base font-extrabold text-primary"
+                      translate="no"
+                    >
                       {cred.code}
                     </p>
-                    <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{cred.desc}</p>
+                    <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                      {cred.desc}
+                    </p>
                   </div>
                 </Link>
               </Reveal>
@@ -340,14 +441,44 @@ function Home() {
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { to: 4, padZero: true, suffix: "", label: "Core Export Lines", sub: "Raw Banana, Pomegranate, Onion & Chilli", accent: "text-gold-deep" },
-              { to: 100, padZero: false, suffix: "%", label: "Spec-Driven Matching", sub: "Grade, sizing & packing tailored to buyers", accent: "text-leaf" },
-              { to: 24, padZero: false, suffix: "h", label: "Prompt Trade Desk", sub: "Clear commercial response & discussion", accent: "text-ocean" },
-              { to: 365, padZero: false, suffix: "", label: "Days Sourcing Focus", sub: "Coordinated across seasonal harvest cycles", accent: "text-primary" },
+              {
+                to: 4,
+                padZero: true,
+                suffix: "",
+                label: "Core Export Lines",
+                sub: "Raw Banana, Pomegranate, Onion & Chilli",
+                accent: "text-gold-deep",
+              },
+              {
+                to: 100,
+                padZero: false,
+                suffix: "%",
+                label: "Spec-Driven Matching",
+                sub: "Grade, sizing & packing tailored to buyers",
+                accent: "text-leaf",
+              },
+              {
+                to: 24,
+                padZero: false,
+                suffix: "h",
+                label: "Prompt Trade Desk",
+                sub: "Clear commercial response & discussion",
+                accent: "text-ocean",
+              },
+              {
+                to: 365,
+                padZero: false,
+                suffix: "",
+                label: "Days Sourcing Focus",
+                sub: "Coordinated across seasonal harvest cycles",
+                accent: "text-primary",
+              },
             ].map((stat, idx) => (
               <Reveal key={stat.label} delay={idx * 80}>
                 <div className="rounded-2xl border border-border bg-card p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-gold/50">
-                  <p className={`font-display text-4xl font-extrabold tracking-tight md:text-5xl ${stat.accent}`}>
+                  <p
+                    className={`font-display text-4xl font-extrabold tracking-tight md:text-5xl ${stat.accent}`}
+                  >
                     <AnimatedCounter to={stat.to} padZero={stat.padZero} suffix={stat.suffix} />
                   </p>
                   <p className="mt-3 text-base font-bold text-primary">{stat.label}</p>
@@ -366,8 +497,9 @@ function Home() {
             <div className="relative mb-6 sm:mb-8 lg:mb-0">
               <img
                 src={pomegranate}
-                alt="Fresh pomegranates"
+                alt="Fresh Indian Bhagwa pomegranates sorted for wholesale export"
                 loading="lazy"
+                decoding="async"
                 className="aspect-[5/4] w-full rounded-3xl border border-border object-cover shadow-lift"
               />
               <div className="absolute -bottom-5 left-3 right-3 rounded-2xl border border-border bg-background/95 p-3.5 shadow-lift backdrop-blur-md sm:left-6 sm:right-auto sm:max-w-xs sm:p-4">
@@ -376,8 +508,12 @@ function Home() {
                     <Handshake className="size-5" />
                   </span>
                   <div>
-                    <p className="text-xs font-extrabold text-primary">Buyer-First Trade Philosophy</p>
-                    <p className="text-[11px] text-muted-foreground">Built on clear dialogue &amp; consistent follow-through</p>
+                    <p className="text-xs font-extrabold text-primary">
+                      Buyer-First Trade Philosophy
+                    </p>
+                    <p className="text-[11px] text-muted-foreground">
+                      Built on clear dialogue &amp; consistent follow-through
+                    </p>
                   </div>
                 </div>
               </div>
@@ -391,7 +527,9 @@ function Home() {
                 Building Lasting Connections Through Fresh Produce
               </h2>
               <p className="mt-5 leading-relaxed text-muted-foreground">
-                At NOVASPARK AGRI EXIM LLP, we focus on fresh-produce trading and cultivating dependable commercial partnerships. Every discussion begins with clarity on buyer specifications, packing needs, and transparent coordination.
+                At NOVASPARK AGRI EXIM LLP, we focus on fresh-produce trading and cultivating
+                dependable commercial partnerships. Every discussion begins with clarity on buyer
+                specifications, packing needs, and transparent coordination.
               </p>
 
               <div className="mt-8 space-y-5">
@@ -419,7 +557,9 @@ function Home() {
                     key={t}
                     className="flex gap-4 rounded-2xl border border-transparent p-3 transition-all duration-200 hover:border-border hover:bg-background/80"
                   >
-                    <span className={`grid size-11 shrink-0 place-items-center rounded-xl shadow-xs ${bg}`}>
+                    <span
+                      className={`grid size-11 shrink-0 place-items-center rounded-xl shadow-xs ${bg}`}
+                    >
                       <I className="size-5" />
                     </span>
                     <div>
@@ -449,7 +589,8 @@ function Home() {
               Trade Confidence Built Into Every Step
             </h2>
             <p className="mt-4 text-muted-foreground">
-              International buyers rely on clarity, consistency, and communication. Here is how we bring peace of mind to produce procurement.
+              International buyers rely on clarity, consistency, and communication. Here is how we
+              bring peace of mind to produce procurement.
             </p>
           </div>
         </Reveal>
@@ -463,7 +604,9 @@ function Home() {
                   <span className="grid size-12 place-items-center rounded-2xl bg-gold-soft text-primary transition-colors group-hover:bg-primary group-hover:text-gold">
                     <I className="size-6" strokeWidth={1.75} />
                   </span>
-                  <span className="text-xs font-extrabold tracking-widest text-muted-foreground/60">{n}</span>
+                  <span className="text-xs font-extrabold tracking-widest text-muted-foreground/60">
+                    {n}
+                  </span>
                 </div>
                 <h3 className="mt-6 text-lg font-extrabold text-primary">{t}</h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{d}</p>
@@ -522,7 +665,8 @@ function Home() {
               Clear Answers Before You Request a Quote
             </h2>
             <p className="mt-4 leading-relaxed text-muted-foreground">
-              We believe confident commercial trade starts with transparency. Review how we align product specs, packing, and shipping with your team.
+              We believe confident commercial trade starts with transparency. Review how we align
+              product specs, packing, and shipping with your team.
             </p>
             <div className="mt-7 space-y-3">
               {[
@@ -530,7 +674,10 @@ function Home() {
                 "Export packaging tailored to destination shelf life",
                 "Seamless coordination from enquiry to dispatch",
               ].map((point) => (
-                <div key={point} className="flex items-center gap-2.5 text-sm font-semibold text-primary">
+                <div
+                  key={point}
+                  className="flex items-center gap-2.5 text-sm font-semibold text-primary"
+                >
                   <CheckCircle2 className="size-4.5 shrink-0 text-leaf" />
                   <span>{point}</span>
                 </div>
@@ -539,9 +686,18 @@ function Home() {
           </Reveal>
 
           <Reveal variant="slide-right" className="lg:col-span-7">
-            <Accordion type="single" collapsible defaultValue="item-0" className="rounded-3xl border border-border bg-card px-6 py-2 shadow-soft">
+            <Accordion
+              type="single"
+              collapsible
+              defaultValue="item-0"
+              className="rounded-3xl border border-border bg-card px-6 py-2 shadow-soft"
+            >
               {faqs.map((f, i) => (
-                <AccordionItem key={f.q} value={`item-${i}`} className="border-border/70 last:border-b-0">
+                <AccordionItem
+                  key={f.q}
+                  value={`item-${i}`}
+                  className="border-border/70 last:border-b-0"
+                >
                   <AccordionTrigger className="py-5 text-base font-bold text-primary hover:no-underline hover:text-gold-deep">
                     {f.q}
                   </AccordionTrigger>
@@ -557,23 +713,40 @@ function Home() {
 
       {/* Global Logistics Banner */}
       <section className="relative overflow-hidden">
-        <img src={logistics} alt="Container ship at port" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+        <img
+          src={logistics}
+          alt="Export container vessel handling Indian agricultural cargo at sea port"
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
         <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/35" />
         <div className="container-page relative py-16 sm:py-24 md:py-28">
           <Reveal>
             <div className="max-w-2xl text-primary-foreground">
               <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.18em] text-gold backdrop-blur-sm">
-                <Globe2 className="size-3.5" /> Global Trade Reach
+                <Globe2 className="size-3.5" /> Pan-India Sourcing · Global Reach
               </span>
               <h2 className="mt-5 text-3xl font-extrabold leading-tight md:text-5xl">
-                Connecting Fresh Produce With Global Markets
+                Connecting Indian Fresh Produce With Global Markets
               </h2>
               <p className="mt-5 text-base leading-relaxed text-primary-foreground/85 md:text-lg">
-                NOVASPARK partners with importers, wholesalers, retail chains, and food distributors worldwide—aligning logistics, quality grades, and commercial schedules.
+                NOVASPARK sources across Gujarat, Maharashtra, and India&apos;s prime agricultural
+                belts—partnering with domestic wholesalers, importers, retail chains, and food
+                distributors worldwide via sea reefer and air freight corridors including Mundra and
+                Nhava Sheva.
               </p>
               <div className="mt-6 flex flex-wrap gap-2.5 text-xs font-semibold">
-                {["Reefer Sea Containers", "Air Cargo Dispatch", "Custom Export Packing", "Commercial Incoterms"].map((tag) => (
-                  <span key={tag} className="rounded-lg border border-white/20 bg-white/10 px-3 py-1.5 backdrop-blur-sm">
+                {[
+                  "Reefer Sea Containers",
+                  "Air Cargo Dispatch",
+                  "Custom Export Packing",
+                  "Commercial Incoterms",
+                ].map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-lg border border-white/20 bg-white/10 px-3 py-1.5 backdrop-blur-sm"
+                  >
                     {tag}
                   </span>
                 ))}

@@ -12,8 +12,12 @@ describe("App routing", () => {
 
     const matches = router.matchRoutes("/");
     const galleryMatches = router.matchRoutes("/gallery");
+    const productDetailMatches = router.matchRoutes("/products/red-onion");
+    const guideMatches = router.matchRoutes("/guides/indian-fresh-produce-export-process");
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
     expect(galleryMatches.at(-1)?.routeId).toBe("/gallery");
+    expect(productDetailMatches.at(-1)?.routeId).toBe("/products/$slug");
+    expect(guideMatches.at(-1)?.routeId).toBe("/guides/$slug");
   });
 });
