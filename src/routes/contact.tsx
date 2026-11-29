@@ -20,6 +20,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { contactEnquirySchema, tradeInquirySchema } from "@/lib/inquiry";
+import { sendContactEnquiryEmail } from "@/lib/emailjs";
 import { PRODUCT_OPTIONS } from "@/lib/products";
 import { getWhatsAppUrl, siteConfig } from "@/config/site";
 
@@ -109,11 +110,26 @@ function Contact() {
     setErrors({});
     setLoading(true);
     try {
-      const { error } = await supabase.from("trade_inquiries").insert(dbPayload.data);
-      if (error) {
+      const saveToSupabase = async () => {
+        if (!import.meta.env["VITE_SUPABASE_URL"] || !import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"]) {
+          return { error: new Error("Supabase not configured") };
+        }
+        return supabase.from("trade_inquiries").insert(dbPayload.data);
+      };
+
+      const [dbResult, emailResult] = await Promise.allSettled([
+        saveToSupabase(),
+        sendContactEnquiryEmail(parsed.data),
+      ]);
+
+      const dbSaved = dbResult.status === "fulfilled" && !dbResult.value.error;
+      const emailSent = emailResult.status === "fulfilled" && emailResult.value;
+
+      if (!dbSaved && !emailSent) {
         toast.error("We couldn't send your enquiry. Please try again in a moment.");
         return;
       }
+
       setDone(true);
       toast.success("Your enquiry has been submitted.");
       window.scrollTo({ top: 0, behavior: "smooth" });
