@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   CheckCircle2,
+  FileDown,
   Globe2,
   Mail,
   MapPin,
@@ -67,6 +68,16 @@ export function SiteFooter() {
             >
               <Link to="/products">View Produce Catalogue</Link>
             </Button>
+            <Button
+              asChild
+              variant="outline"
+              size="sm"
+              className="rounded-lg border-gold/45 bg-gold/10 text-gold hover:bg-gold hover:text-primary"
+            >
+              <a href={siteConfig.brochureUrl} target="_blank" rel="noopener noreferrer">
+                <FileDown className="size-3.5" /> Company Brochure (PDF)
+              </a>
+            </Button>
           </div>
         </div>
 
@@ -99,6 +110,17 @@ export function SiteFooter() {
               >
                 <span>Contact Us</span>
               </Link>
+            </li>
+            <li>
+              <a
+                href={siteConfig.brochureUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-semibold text-gold transition-colors hover:underline"
+              >
+                <FileDown className="size-3.5" />
+                <span>Brochure (PDF)</span>
+              </a>
             </li>
           </ul>
         </div>

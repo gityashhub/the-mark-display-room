@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { BackToTop, ScrollProgress } from "@/components/site/Motion";
+import { BrochureButton } from "@/components/site/BrochureButton";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -161,6 +162,7 @@ function RootComponent() {
         <SiteFooter />
       </div>
       <BackToTop />
+      <BrochureButton />
       <WhatsAppButton />
       <Toaster richColors position="top-center" />
     </QueryClientProvider>

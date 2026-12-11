@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import {
   ArrowRight,
   ChevronDown,
+  FileDown,
   Mail,
   Menu,
   PackageCheck,
@@ -55,7 +56,7 @@ export function SiteHeader() {
             </span>
             <span className="truncate">Global Fresh Produce Export • Direct Commercial Supply</span>
           </div>
-          <div className="flex shrink-0 items-center gap-4 text-primary-foreground/90">
+          <div className="flex shrink-0 items-center gap-3 text-primary-foreground/90 sm:gap-4">
             {siteConfig.contact.phone && (
               <a
                 href={`tel:${siteConfig.contact.phone.replace(/\s+/g, "")}`}
@@ -76,9 +77,16 @@ export function SiteHeader() {
                 <span>{siteConfig.contact.email}</span>
               </a>
             )}
-            <span className="hidden items-center gap-1.5 whitespace-nowrap text-gold xl:inline-flex">
-              <Sparkles className="size-3.5" /> Excellence in Export
-            </span>
+            <a
+              href={siteConfig.brochureUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-gold/45 bg-gold/15 px-2.5 py-0.5 text-[11px] font-bold text-gold transition-colors hover:bg-gold hover:text-primary"
+            >
+              <FileDown className="size-3" />
+              <span className="sm:hidden">Brochure</span>
+              <span className="hidden sm:inline">Brochure (PDF)</span>
+            </a>
           </div>
         </div>
       </div>
@@ -321,6 +329,21 @@ export function SiteHeader() {
               <Link to="/contact" search={{ product: undefined }} onClick={() => setOpen(false)}>
                 Request a Quote <ArrowRight className="size-4" />
               </Link>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="mt-2 w-full border-primary/25 font-bold text-primary"
+            >
+              <a
+                href={siteConfig.brochureUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
+              >
+                <FileDown className="size-4 text-gold-deep" /> View Company Brochure (PDF)
+              </a>
             </Button>
 
             {(siteConfig.contact.phone || siteConfig.contact.email) && (

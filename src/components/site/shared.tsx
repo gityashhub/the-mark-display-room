@@ -1,13 +1,30 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, CheckCircle2, Globe2, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, FileDown, Globe2, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/site/Motion";
+import { siteConfig } from "@/config/site";
 
 export const steps = [
-  { n: "01", t: "Share Your Requirements", d: "Buyers share product preferences, quantity, quality specifications and destination." },
-  { n: "02", t: "Discuss Product Specifications", d: "Discuss product availability, grades, packaging and commercial requirements." },
-  { n: "03", t: "Order Coordination", d: "Coordinate agreed order requirements and commercial arrangements." },
-  { n: "04", t: "Shipment Coordination", d: "Coordinate the next steps based on the agreed trading and shipping arrangements." },
+  {
+    n: "01",
+    t: "Share Your Requirements",
+    d: "Buyers share product preferences, quantity, quality specifications and destination.",
+  },
+  {
+    n: "02",
+    t: "Discuss Product Specifications",
+    d: "Discuss product availability, grades, packaging and commercial requirements.",
+  },
+  {
+    n: "03",
+    t: "Order Coordination",
+    d: "Coordinate agreed order requirements and commercial arrangements.",
+  },
+  {
+    n: "04",
+    t: "Shipment Coordination",
+    d: "Coordinate the next steps based on the agreed trading and shipping arrangements.",
+  },
 ];
 
 export function FinalCta() {
@@ -33,7 +50,9 @@ export function FinalCta() {
               Let&apos;s Build a Fresh Business Connection.
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-primary-foreground/85 md:text-lg">
-              Looking for a dependable fresh-produce trading partner? Share your product specifications and destination with NOVASPARK for clear, responsive commercial coordination.
+              Looking for a dependable fresh-produce trading partner? Share your product
+              specifications and destination with NOVASPARK for clear, responsive commercial
+              coordination.
             </p>
 
             <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs font-medium text-primary-foreground/80">
@@ -61,6 +80,16 @@ export function FinalCta() {
                 className="w-full border-primary-foreground/35 bg-white/5 text-primary-foreground hover:bg-white/15 hover:text-primary-foreground sm:w-auto"
               >
                 <Link to="/products">Explore All Produce</Link>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="w-full border-gold/50 bg-gold/10 text-gold hover:bg-gold hover:text-primary sm:w-auto"
+              >
+                <a href={siteConfig.brochureUrl} target="_blank" rel="noopener noreferrer">
+                  <FileDown className="size-4" /> Company Brochure (PDF)
+                </a>
               </Button>
             </div>
           </div>

@@ -65,5 +65,6 @@ describe("SEO configuration and public files", () => {
       expect(sitemap).toContain(`<loc>${expected}</loc>`);
     }
     expect(robots).toContain(`Sitemap: ${SITE_URL}/sitemap.xml`);
+    expect(fs.existsSync(path.join(publicDir, "novaspark-brochure.pdf"))).toBe(true);
   });
 });

@@ -3,6 +3,7 @@ import {
   ArrowRight,
   BadgeCheck,
   CheckCircle2,
+  FileDown,
   Globe2,
   Handshake,
   Leaf,
@@ -150,9 +151,19 @@ function Home() {
                 asChild
                 size="lg"
                 variant="outline"
-                className="h-11 w-full rounded-lg border-primary/25 bg-white px-6 font-bold text-primary hover:border-primary/50 hover:bg-surface sm:w-auto"
+                className="h-11 w-full rounded-lg border-primary/25 bg-white px-5 font-bold text-primary hover:border-primary/50 hover:bg-surface sm:w-auto"
               >
-                <Link to="/products">View Produce Catalogue</Link>
+                <Link to="/products">View Catalogue</Link>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="h-11 w-full rounded-lg border-gold/60 bg-gold-soft/75 px-5 font-bold text-primary hover:border-gold hover:bg-gold-soft sm:w-auto"
+              >
+                <a href={siteConfig.brochureUrl} target="_blank" rel="noopener noreferrer">
+                  <FileDown className="size-4 text-gold-deep" /> Company Brochure
+                </a>
               </Button>
               {siteConfig.contact.phone && (
                 <a
