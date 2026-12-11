@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import logoMark from "@/assets/novaspark-mark.png";
+import { BrandWordmark } from "@/components/site/BrandWordmark";
 import { LanguageSwitcher } from "@/components/site/LanguageSwitcher";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
@@ -79,8 +80,7 @@ export function SiteHeader() {
             )}
             <a
               href={siteConfig.brochureUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              download={siteConfig.brochureFilename}
               className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-gold/45 bg-gold/15 px-2.5 py-0.5 text-[11px] font-bold text-gold transition-colors hover:bg-gold hover:text-primary"
             >
               <FileDown className="size-3" />
@@ -109,14 +109,7 @@ export function SiteHeader() {
               alt="NOVASPARK emblem"
               className="size-11 shrink-0 object-contain transition-transform duration-300 group-hover:scale-105 sm:size-12 lg:size-[52px]"
             />
-            <div className="notranslate flex flex-col" translate="no">
-              <span className="font-display text-base font-extrabold leading-none tracking-[0.04em] text-primary sm:text-lg xl:text-[19px]">
-                NOVASPARK
-              </span>
-              <span className="mt-1 text-[9px] font-bold uppercase leading-none tracking-[0.2em] text-gold-deep sm:text-[10px]">
-                AGRI EXIM LLP
-              </span>
-            </div>
+            <BrandWordmark variant="header" />
           </Link>
 
           {/* Desktop navigation */}
@@ -338,11 +331,10 @@ export function SiteHeader() {
             >
               <a
                 href={siteConfig.brochureUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                download={siteConfig.brochureFilename}
                 onClick={() => setOpen(false)}
               >
-                <FileDown className="size-4 text-gold-deep" /> View Company Brochure (PDF)
+                <FileDown className="size-4 text-gold-deep" /> Download Company Brochure (PDF)
               </a>
             </Button>
 

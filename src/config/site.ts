@@ -4,6 +4,7 @@ export const siteConfig = {
   legalName: "NOVASPARK AGRI EXIM LLP",
   url: "https://novasparkagriexim.com",
   brochureUrl: "/novaspark-brochure.pdf",
+  brochureFilename: "NOVASPARK-Agri-Exim-Brochure.pdf",
   tagline: "Fresh Produce. Global Connections.",
   description:
     "NOVASPARK AGRI EXIM LLP is an APEDA-registered Indian fresh produce exporter and wholesale supplier of raw green banana, pomegranate, red onion, and green chilli across India and global markets.",

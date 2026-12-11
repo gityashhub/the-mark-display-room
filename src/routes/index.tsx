@@ -161,7 +161,7 @@ function Home() {
                 variant="outline"
                 className="h-11 w-full rounded-lg border-gold/60 bg-gold-soft/75 px-5 font-bold text-primary hover:border-gold hover:bg-gold-soft sm:w-auto"
               >
-                <a href={siteConfig.brochureUrl} target="_blank" rel="noopener noreferrer">
+                <a href={siteConfig.brochureUrl} download={siteConfig.brochureFilename}>
                   <FileDown className="size-4 text-gold-deep" /> Company Brochure
                 </a>
               </Button>

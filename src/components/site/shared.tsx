@@ -87,7 +87,7 @@ export function FinalCta() {
                 variant="outline"
                 className="w-full border-gold/50 bg-gold/10 text-gold hover:bg-gold hover:text-primary sm:w-auto"
               >
-                <a href={siteConfig.brochureUrl} target="_blank" rel="noopener noreferrer">
+                <a href={siteConfig.brochureUrl} download={siteConfig.brochureFilename}>
                   <FileDown className="size-4" /> Company Brochure (PDF)
                 </a>
               </Button>

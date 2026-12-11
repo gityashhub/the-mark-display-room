@@ -12,6 +12,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import logoMark from "@/assets/novaspark-mark.png";
+import { BrandWordmark } from "@/components/site/BrandWordmark";
 import { Button } from "@/components/ui/button";
 import { getWhatsAppUrl, siteConfig } from "@/config/site";
 import { products } from "@/lib/products";
@@ -39,14 +40,7 @@ export function SiteFooter() {
             <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-white p-1.5 shadow-soft sm:size-16 sm:p-2">
               <img src={logoMark} alt="NOVASPARK emblem" className="h-full w-full object-contain" />
             </span>
-            <div className="notranslate flex flex-col" translate="no">
-              <span className="font-display text-xl font-extrabold leading-none tracking-[0.04em] text-white sm:text-2xl">
-                NOVASPARK
-              </span>
-              <span className="mt-1.5 text-[11px] font-bold uppercase leading-none tracking-[0.22em] text-gold">
-                AGRI EXIM LLP
-              </span>
-            </div>
+            <BrandWordmark variant="footer" />
           </Link>
           <p className="mt-5 text-xs font-bold uppercase tracking-[0.2em] text-gold">
             Excellence in Export • Trust Across Borders
@@ -74,7 +68,7 @@ export function SiteFooter() {
               size="sm"
               className="rounded-lg border-gold/45 bg-gold/10 text-gold hover:bg-gold hover:text-primary"
             >
-              <a href={siteConfig.brochureUrl} target="_blank" rel="noopener noreferrer">
+              <a href={siteConfig.brochureUrl} download={siteConfig.brochureFilename}>
                 <FileDown className="size-3.5" /> Company Brochure (PDF)
               </a>
             </Button>
@@ -114,8 +108,7 @@ export function SiteFooter() {
             <li>
               <a
                 href={siteConfig.brochureUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                download={siteConfig.brochureFilename}
                 className="inline-flex items-center gap-1.5 font-semibold text-gold transition-colors hover:underline"
               >
                 <FileDown className="size-3.5" />
