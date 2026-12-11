@@ -16,7 +16,7 @@ export function BrandWordmark({ variant = "header" }: BrandWordmarkProps) {
     <div className="notranslate flex flex-col items-stretch" translate="no">
       <div
         className={cn(
-          "flex items-baseline font-['Montserrat',var(--font-display)] font-black uppercase leading-none tracking-[0.03em]",
+          "flex items-baseline font-['Montserrat',var(--font-display)] font-black uppercase leading-[0.82] tracking-[0.03em]",
           isFooter ? "text-xl text-white sm:text-2xl" : "text-base text-[#081E47] sm:text-lg xl:text-[20px]",
         )}
       >
@@ -56,7 +56,7 @@ export function BrandWordmark({ variant = "header" }: BrandWordmarkProps) {
       <div
         className={cn(
           "flex items-center gap-1.5",
-          isFooter ? "mt-1.5" : "mt-1",
+          isFooter ? "mt-[3px]" : "mt-[2px]",
         )}
       >
         <span
